@@ -1,357 +1,449 @@
 const AUTOLAUNCH_KEY = 'kumoyomi:portal_autolaunch';
 const LANG_KEY = 'kumoyomi:portal_lang';
+const THEME_KEY = 'kumoyomi:portal_theme';
+const ACCENT_KEY = 'kumoyomi:portal_accent';
+
+const OFFICIAL_SOURCES_REPO = 'https://github.com/KumoYomi-Sources/extensions-source';
+const RELEASES_API_URL = 'https://api.github.com/repos/KumoYomi/kumoyomi/releases/latest';
+const DEFAULT_VERSION = '0.6.0';
 
 const TRANSLATIONS = {
-  en: {
-    skipToContent: 'Skip to content',
-    navFormats: 'Formats',
-    navStory: '4-Koma',
-    navThemes: 'Themes',
-    navScreens: 'Showcase',
-    pauseMotion: 'Pause or resume background motion',
-    pauseMotionShort: 'Pause',
-    playMotionShort: 'Play',
-    heroBadge: '100% Local · Firefox & Chrome',
-    heroTitle: 'Your Manga & Webtoon Universe, Inside Your Browser.',
-    heroSubtitle:
-      'Bookmark kumoyomi.github.io as your clean home portal. No backend servers, no tracking — plug in external JSON sources, clear Cloudflare seamlessly, and read anywhere offline.',
-    repoInviteTitle: 'Repository Link Ready',
-    repoInviteDesc: 'Open KumoYomi with this repository prefilled in Sources & Repos.',
-    statusChecking: 'Detecting KumoYomi browser extension...',
-    statusInstalled: 'KumoYomi v{{version}} detected and ready',
-    statusMissing: 'KumoYomi extension not detected yet in this browser',
-    launchBtn: 'Open KumoYomi Reader',
-    launchRepoBtn: 'Open & Prefill Repository',
-    releaseNotesBtn: 'v0.4.2 Releases',
-    autoLaunchLabel: 'Auto-open KumoYomi whenever I visit this bookmark',
-    countdownMsg: 'Opening KumoYomi in {{sec}}s...',
-    cancelAutoLaunch: 'Stay on website',
-    installFirefoxBtn: 'Install for Firefox',
-    installChromeBtn: 'Install for Chrome',
-    sourceGuideBtn: 'Source Guide ↗',
-    installHint:
-      'Already installed? Refresh once after enabling the extension — this page will automatically become your 1-click launcher.',
-    spreadBubble1: 'Zero ads. Pure local speed!',
-    formatsTitle: 'Interactive Webtoon Scroll & Manga Page Simulator',
-    formatsLead:
-      'Play with both reading styles right here: scroll inside the vertical Webtoon phone, or click left & right sides of the Manga canvas to turn inked spreads.',
-    simWebtoonBadge: 'Webtoon Strip · Vertical',
-    simWebtoonHint: 'Scroll inside ↓',
-    wtScene1: 'Seamless vertical strips with custom width, gap spacing & smart preload.',
-    simMangaBadge: 'Manga Double / Single Page · RTL & LTR',
-    simPrevPage: '← Left / Prev',
-    simTapTip: 'Click left or right edge of the page',
-    simNextPage: 'Right / Next →',
-    comicTitle: 'How KumoYomi Works in 4 Panels',
-    comicLead: 'Zero central servers. Everything runs straight inside your own Firefox or Chrome browser.',
-    koma1Title: 'Too Many Tabs & Popups',
-    koma1Desc: 'Scattered scan sites, lost reading progress, aggressive ads and forgotten chapters.',
-    koma2Title: 'Plug Any JSON Repository',
-    koma2Desc: 'Add community GitHub repos or your own source templates — even convert Mihon repos.',
-    koma3Title: 'Native Cloudflare Unlock',
-    koma3Desc: 'Compact popup verification auto-closes once passed and keeps cookies cleanly isolated.',
-    koma4Title: 'Read Offline & Customize',
-    koma4Desc: 'Download chapters to IndexedDB, switch 4 themes × 6 color accents, export JSON anytime.',
-    studioTitle: 'Paint Your Own Reading Atmosphere',
-    studioLead:
-      'Click any surface theme or gradient accent below to transform this website and preview KumoYomi’s built-in customization studio.',
-    studioSurfaceLabel: 'Surfaces',
-    studioAccentLabel: 'Color Accents',
-    surfaceMidnight: 'Midnight',
-    surfaceObsidian: 'AMOLED',
-    surfaceTwilight: 'Twilight',
-    surfacePaper: 'Warm Paper',
-    galleryTitle: 'Inside the Extension',
-    galleryLead: 'Click any panel to inspect the full interface up close.',
-    galExplore: 'Unified Multi-Source Search',
-    galDetails: 'Chapters & Offline Downloads',
-    galSources: 'Repositories & Live Inspector',
-    galSettings: 'Backup, Intervals & Preferences',
-    builderTitle: 'Share a 1-Click Repository Link',
-    builderDesc:
-      'Paste any raw GitHub repository JSON URL below to create a bookmarkable link that opens KumoYomi directly with the repository prefilled.',
-    builderCopyBtn: 'Copy Smart Link',
-    builderCopiedBtn: 'Copied!',
-    footerPrivacy: 'Privacy',
-    footerAddSource: 'Create a Source',
-  },
   fr: {
+    pageTitle: 'KumoYomi — Vos mangas en local, dans le navigateur',
+    pageDesc:
+      'Extension open source pour Firefox et Chrome. Sources JSON externes, lecture hors ligne et synchro Google Drive',
     skipToContent: 'Aller au contenu',
-    navFormats: 'Formats',
-    navStory: '4-Cases',
+    navOverview: 'Aperçu',
     navThemes: 'Thèmes',
-    navScreens: 'Aperçus',
-    pauseMotion: 'Mettre en pause ou relancer l’animation d’arrière-plan',
-    pauseMotionShort: 'Pause',
-    playMotionShort: 'Lire',
-    heroBadge: '100 % Local · Firefox & Chrome',
-    heroTitle: 'Votre Univers Manga & Webtoon, Directement Dans Votre Navigateur.',
-    heroSubtitle:
-      'Ajoutez kumoyomi.github.io à vos favoris comme portail d’accès propre. Zéro serveur, zéro pistage : branchez vos sources JSON, débloquez Cloudflare en douceur et lisez hors-ligne.',
-    repoInviteTitle: 'Lien de dépôt détecté',
-    repoInviteDesc: 'Ouvre KumoYomi avec ce dépôt pré-rempli dans Sources & Dépôts.',
-    statusChecking: 'Détection de l’extension KumoYomi...',
-    statusInstalled: 'Extension KumoYomi v{{version}} détectée et prête',
-    statusMissing: 'Extension KumoYomi non détectée dans ce navigateur',
-    launchBtn: 'Ouvrir le lecteur KumoYomi',
-    launchRepoBtn: 'Ouvrir & pré-remplir le dépôt',
-    releaseNotesBtn: 'Releases v0.4.2',
-    autoLaunchLabel: 'Lancer KumoYomi automatiquement à l’ouverture de ce favori',
-    countdownMsg: 'Ouverture de KumoYomi dans {{sec}} s...',
-    cancelAutoLaunch: 'Rester sur le site',
-    installFirefoxBtn: 'Installer sur Firefox',
-    installChromeBtn: 'Installer sur Chrome',
-    sourceGuideBtn: 'Créer une source ↗',
-    installHint:
-      'Déjà installée ? Actualisez la page une fois après activation : ce site deviendra automatiquement votre lanceur en 1 clic.',
-    spreadBubble1: 'Zéro pub. Vitesse pure en local !',
-    formatsTitle: 'Simulateur Interactif : Défilement Webtoon & Pages Manga',
-    formatsLead:
-      'Testez les deux modes ici même : faites défiler la bande Webtoon verticale à gauche, ou cliquez à gauche/droite sur la double-page Manga à droite.',
-    simWebtoonBadge: 'Bande Webtoon · Vertical',
-    simWebtoonHint: 'Défiler ici ↓',
-    wtScene1: 'Lecture verticale fluide avec largeur, espacement et préchargement réglables.',
-    simMangaBadge: 'Manga Page / Double-page · Gauche & Droite',
-    simPrevPage: '← Gauche / Préc.',
-    simTapTip: 'Cliquez sur le côté gauche ou droit de la page',
-    simNextPage: 'Droite / Suiv. →',
-    comicTitle: 'Comment Fonctionne KumoYomi en 4 Cases',
-    comicLead: 'Zéro serveur central : tout tourne localement dans votre propre navigateur Firefox ou Chrome.',
-    koma1Title: 'Trop d’onglets & de popups',
-    koma1Desc: 'Sites dispersés, progression perdue, publicités invasives et chapitres oubliés.',
-    koma2Title: 'Branchez N’importe Quel Dépôt JSON',
-    koma2Desc: 'Ajoutez des dépôts GitHub ou vos propres modèles — et convertissez depuis Mihon.',
-    koma3Title: 'Déblocage Cloudflare Natif',
-    koma3Desc: 'Petite fenêtre dédiée qui se referme seule dès validation avec sessions isolées.',
-    koma4Title: 'Lecture Hors-Ligne & Thèmes',
-    koma4Desc: 'Téléchargez dans IndexedDB, choisissez parmi 4 thèmes × 6 couleurs et sauvegardez en JSON.',
-    studioTitle: 'Peignez Votre Propre Ambiance de Lecture',
-    studioLead:
-      'Cliquez sur un thème de fond ou une couleur d’accentuation ci-dessous pour transformer ce site en direct et tester les palettes de KumoYomi.',
-    studioSurfaceLabel: 'Fonds',
-    studioAccentLabel: 'Couleurs d’accentuation',
-    surfaceMidnight: 'Indigo Minuit',
-    surfaceObsidian: 'AMOLED',
-    surfaceTwilight: 'Crépuscule',
-    surfacePaper: 'Papier Clair',
-    galleryTitle: 'À l’Intérieur de l’Extension',
-    galleryLead: 'Cliquez sur une capture pour l’ouvrir en plein écran.',
-    galExplore: 'Recherche Multi-Sources Unifiée',
-    galDetails: 'Chapitres & Téléchargements Hors-Ligne',
-    galSources: 'Dépôts & Inspecteur en Direct',
-    galSettings: 'Sauvegarde, Fréquence & Préférences',
-    builderTitle: 'Partager un Lien Dépôt en 1 Clic',
-    builderDesc:
-      'Collez l’URL brute JSON d’un dépôt GitHub ci-dessous pour générer un lien partageable ouvrant directement KumoYomi avec le dépôt pré-rempli.',
+    navInstall: 'Installer',
+    toggleTheme: 'Basculer entre Midnight et Paper',
+    langAria: 'Choisir la langue',
+    menuToggle: 'Ouvrir le menu',
+    headerInstall: 'Installer',
+    headerOpen: 'Ouvrir',
+    repoInviteLabel: 'Dépôt prêt à ajouter',
+    repoInviteOpen: 'Ouvrir dans KumoYomi',
+    heroTitle: 'Vos mangas en local, dans le navigateur',
+    heroSubhead:
+      'Extension open source pour Firefox et Chrome. Sources JSON externes, lecture hors ligne et synchro Google Drive',
+    heroInstallCta: 'Installer KumoYomi',
+    heroGithubCta: 'Voir sur GitHub',
+    heroOpenCta: 'Ouvrir KumoYomi',
+    heroOpenRepoCta: 'Ouvrir et ajouter le dépôt',
+    heroAddSourcesCta: 'Ajouter les sources',
+    autoLaunchLabel: 'Ouvrir automatiquement au chargement',
+    countdownMsg: 'Ouverture dans {{sec}} s',
+    cancelAutoLaunch: 'Annuler',
+    openFullscreen: 'Afficher la capture en plein écran',
+    showcaseTitle: 'Conçu pour lire sans bruit',
+    tabReader: 'Lecteur',
+    tabLibrary: 'Bibliothèque',
+    tabExplore: 'Explorer',
+    tabDetail: 'Fiche & cache',
+    tabSources: 'Sources',
+    tabSync: 'Sync Drive',
+    descReader: 'Webtoon continu, manga droite à gauche, zoom molette et raccourcis clavier',
+    descLibrary: 'Catégories, badges de chapitres non lus et suivi des nouvelles sorties',
+    descExplore: 'Recherche parallèle sur vos sources, compteur de chapitres et mode grille ou liste',
+    descDetail: "Téléchargement hors ligne, cache persistant jusqu'à 5 Go et changement de source",
+    descSources: "Dépôts JSON externes, vue en grille d'icônes et import depuis le catalogue Keiyoushi",
+    descSync: 'Synchronisation bidirectionnelle via votre espace privé Google Drive, sans serveur',
+    descPaper: 'Bibliothèque en thème Paper chaud pour la lecture en plein jour',
+    themesTitle: 'Nuit profonde ou papier chaud',
+    themesLead: "Basculez entre les deux ambiances et choisissez votre couleur d'accent",
+    surfaceLabel: 'Ambiance',
+    accentLabel: "Couleur d'accent",
+    surfaceMidnight: 'Midnight',
+    surfacePaper: 'Paper',
+    compareAria: 'Comparer les thèmes Midnight et Paper',
+    pillar1Title: '100 % local',
+    pillar1Desc: 'Bibliothèque, historique et cache restent dans votre navigateur, sans compte ni suivi',
+    pillar2Title: 'Sources externes',
+    pillar2Desc: 'Aucun site intégré par défaut. Ajoutez un dépôt JSON communautaire ou écrivez le vôtre',
+    pillar3Title: 'Lecture hors ligne',
+    pillar3Desc: "Cache persistant réglable jusqu'à 5 Go, préchargement des pages et nettoyage auto",
+    pillar4Title: 'Synchro Google Drive',
+    pillar4Desc: 'Sauvegarde directe entre vos appareils via appDataFolder, zéro serveur intermédiaire',
+    installTitle: 'Installer KumoYomi',
+    firefoxStatus: 'En cours de validation sur AMO',
+    firefoxAmoBtn: 'Page Firefox Add-ons',
+    firefoxZipBtn: 'Télécharger le ZIP Firefox',
+    firefoxStepsTitle: 'Test rapide depuis le ZIP',
+    firefoxStep1: 'Ouvrez',
+    firefoxStep2: 'Cliquez sur Ce Firefox puis Charger un module temporaire',
+    firefoxStep3: 'Sélectionnez le fichier ZIP téléchargé',
+    chromeTitle: 'Chrome, Brave & Edge',
+    chromeStatus: 'Installation manuelle gratuite',
+    chromeZipBtn: 'Télécharger le ZIP Chrome',
+    chromeStepsTitle: 'Installation en 3 étapes',
+    chromeStep1: "Décompressez l'archive dans un dossier fixe",
+    chromeStep2Before: 'Ouvrez',
+    chromeStep2Mid: 'et activez',
+    chromeStep2Term: 'Mode développeur',
+    chromeStep3Before: 'Cliquez sur',
+    chromeStep3Term: "Charger l'extension non empaquetée",
+    copyPath: 'Copier le chemin',
+    sourcesLead: "KumoYomi démarre vide. Ajoutez le dépôt officiel des sources après l'installation",
+    copyBtn: 'Copier',
+    copiedBtn: 'Copié',
+    addInKumoyomi: 'Ajouter dans KumoYomi',
+    viewSourcesGithub: 'Voir les sources sur GitHub',
+    builderToggle: 'Générer un lien de partage ?add-repo=',
+    builderInputAria: 'URL du dépôt JSON',
     builderCopyBtn: 'Copier le lien',
-    builderCopiedBtn: 'Copié !',
+    footerMeta: 'Open source · MIT',
     footerPrivacy: 'Confidentialité',
-    footerAddSource: 'Créer une source',
+    footerSourcesGuide: 'Guide des sources',
+    footerReleases: 'Releases',
+    closeModal: 'Fermer',
+    prevImage: 'Capture précédente',
+    nextImage: 'Capture suivante',
+  },
+  en: {
+    pageTitle: 'KumoYomi — Read manga locally in your browser',
+    pageDesc:
+      'Open-source extension for Firefox and Chrome with external JSON sources, offline reading, and Google Drive sync',
+    skipToContent: 'Skip to content',
+    navOverview: 'Overview',
+    navThemes: 'Themes',
+    navInstall: 'Install',
+    toggleTheme: 'Switch between Midnight and Paper',
+    langAria: 'Choose language',
+    menuToggle: 'Open menu',
+    headerInstall: 'Install',
+    headerOpen: 'Open',
+    repoInviteLabel: 'Repository ready to add',
+    repoInviteOpen: 'Open in KumoYomi',
+    heroTitle: 'Read manga locally in your browser',
+    heroSubhead:
+      'Open-source extension for Firefox and Chrome with external JSON sources, offline reading, and Google Drive sync',
+    heroInstallCta: 'Install KumoYomi',
+    heroGithubCta: 'View on GitHub',
+    heroOpenCta: 'Open KumoYomi',
+    heroOpenRepoCta: 'Open and add repository',
+    heroAddSourcesCta: 'Add sources',
+    autoLaunchLabel: 'Auto-open on page load',
+    countdownMsg: 'Opening in {{sec}}s',
+    cancelAutoLaunch: 'Cancel',
+    openFullscreen: 'Open screenshot in fullscreen',
+    showcaseTitle: 'Built for quiet reading sessions',
+    tabReader: 'Reader',
+    tabLibrary: 'Library',
+    tabExplore: 'Explore',
+    tabDetail: 'Detail & cache',
+    tabSources: 'Sources',
+    tabSync: 'Drive Sync',
+    descReader: 'Continuous webtoon scroll, right-to-left manga spreads, wheel zoom, and keyboard shortcuts',
+    descLibrary: 'Categories, unread chapter counts, and background release checks',
+    descExplore: 'Parallel search across your sources, chapter counts, and grid or list view',
+    descDetail: 'Offline chapter downloads, persistent cache up to 5 GB, and source switching',
+    descSources: 'External JSON repositories, icon grid view, and import from the Keiyoushi catalog',
+    descSync: 'Two-way sync through your private Google Drive appDataFolder with no middle server',
+    descPaper: 'Library in warm Paper theme for daytime reading',
+    themesTitle: 'Midnight dark or warm paper',
+    themesLead: 'Switch between both reading surfaces and pick your accent color',
+    surfaceLabel: 'Surface',
+    accentLabel: 'Accent color',
+    surfaceMidnight: 'Midnight',
+    surfacePaper: 'Paper',
+    compareAria: 'Compare Midnight and Paper themes',
+    pillar1Title: '100% local',
+    pillar1Desc: 'Your library, reading history, and cache stay inside your browser with no account or tracking',
+    pillar2Title: 'External sources',
+    pillar2Desc: 'No sites bundled by default. Add a community JSON repository or write your own',
+    pillar3Title: 'Offline reading',
+    pillar3Desc: 'Persistent cache up to 5 GB, page preloading, and automatic cleanup',
+    pillar4Title: 'Google Drive sync',
+    pillar4Desc: 'Direct sync between your devices via appDataFolder with zero intermediary servers',
+    installTitle: 'Install KumoYomi',
+    firefoxStatus: 'Pending review on AMO',
+    firefoxAmoBtn: 'Firefox Add-ons page',
+    firefoxZipBtn: 'Download Firefox ZIP',
+    firefoxStepsTitle: 'Quick test from ZIP',
+    firefoxStep1: 'Open',
+    firefoxStep2: 'Select This Firefox then Load Temporary Add-on',
+    firefoxStep3: 'Choose the downloaded ZIP archive',
+    chromeTitle: 'Chrome, Brave & Edge',
+    chromeStatus: 'Free manual install',
+    chromeZipBtn: 'Download Chrome ZIP',
+    chromeStepsTitle: 'Install in 3 steps',
+    chromeStep1: 'Extract the archive into a permanent folder',
+    chromeStep2Before: 'Open',
+    chromeStep2Mid: 'and turn on',
+    chromeStep2Term: 'Developer mode',
+    chromeStep3Before: 'Click',
+    chromeStep3Term: 'Load unpacked',
+    copyPath: 'Copy path',
+    sourcesLead: 'KumoYomi starts empty. Add the official sources repository after installing',
+    copyBtn: 'Copy',
+    copiedBtn: 'Copied',
+    addInKumoyomi: 'Add in KumoYomi',
+    viewSourcesGithub: 'View sources on GitHub',
+    builderToggle: 'Generate a ?add-repo= share link',
+    builderInputAria: 'JSON repository URL',
+    builderCopyBtn: 'Copy link',
+    footerMeta: 'Open source · MIT',
+    footerPrivacy: 'Privacy',
+    footerSourcesGuide: 'Sources guide',
+    footerReleases: 'Releases',
+    closeModal: 'Close',
+    prevImage: 'Previous screenshot',
+    nextImage: 'Next screenshot',
   },
   es: {
+    pageTitle: 'KumoYomi — Lee manga en local desde tu navegador',
+    pageDesc:
+      'Extensión open source para Firefox y Chrome con fuentes JSON externas, lectura sin conexión y sincronización con Google Drive',
     skipToContent: 'Ir al contenido',
-    navFormats: 'Formatos',
-    navStory: '4-Koma',
+    navOverview: 'Vista general',
     navThemes: 'Temas',
-    navScreens: 'Galería',
-    pauseMotion: 'Pausar o reanudar animación de fondo',
-    pauseMotionShort: 'Pausa',
-    playMotionShort: 'Reanudar',
-    heroBadge: '100 % Local · Firefox y Chrome',
-    heroTitle: 'Tu Universo Manga y Webtoon, Dentro de Tu Navegador.',
-    heroSubtitle:
-      'Guarda kumoyomi.github.io en favoritos como portal limpio. Sin servidores ni rastreo: conecta repositorios JSON externos, supera Cloudflare y lee sin conexión.',
-    repoInviteTitle: 'Enlace de repositorio listo',
-    repoInviteDesc: 'Abre KumoYomi con este repositorio prellenado en Fuentes y Repos.',
-    statusChecking: 'Detectando la extensión KumoYomi...',
-    statusInstalled: 'Extensión KumoYomi v{{version}} detectada',
-    statusMissing: 'Extensión KumoYomi aún no detectada en este navegador',
-    launchBtn: 'Abrir Lector KumoYomi',
-    launchRepoBtn: 'Abrir y prellenar repositorio',
-    releaseNotesBtn: 'Versiones v0.4.2',
-    autoLaunchLabel: 'Abrir KumoYomi automáticamente al visitar este marcador',
-    countdownMsg: 'Abriendo KumoYomi en {{sec}} s...',
-    cancelAutoLaunch: 'Quedarse aquí',
-    installFirefoxBtn: 'Instalar en Firefox',
-    installChromeBtn: 'Instalar en Chrome',
-    sourceGuideBtn: 'Guía de fuentes ↗',
-    installHint:
-      '¿Ya la instalaste? Recarga una vez tras activarla y esta página se convertirá en tu lanzador en 1 clic.',
-    spreadBubble1: 'Sin anuncios. ¡Velocidad local!',
-    formatsTitle: 'Simulador Interactivo: Scroll Webtoon y Páginas Manga',
-    formatsLead:
-      'Prueba ambos modos aquí: desplaza el Webtoon vertical o haz clic en los lados izquierdo y derecho del lienzo Manga.',
-    simWebtoonBadge: 'Webtoon · Vertical',
-    simWebtoonHint: 'Desplaza aquí ↓',
-    wtScene1: 'Tiras verticales continuas con ancho, espaciado y precarga configurables.',
-    simMangaBadge: 'Manga Doble / Página · Izquierda y Derecha',
-    simPrevPage: '← Izq. / Ant.',
-    simTapTip: 'Haz clic en el borde izquierdo o derecho',
-    simNextPage: 'Der. / Sig. →',
-    comicTitle: 'Cómo Funciona KumoYomi en 4 Viñetas',
-    comicLead: 'Cero servidores centrales. Todo se ejecuta localmente en tu Firefox o Chrome.',
-    koma1Title: 'Demasiadas pestañas',
-    koma1Desc: 'Webs dispersas, progreso perdido, anuncios intrusivos y capítulos olvidados.',
-    koma2Title: 'Conecta Repositorios JSON',
-    koma2Desc: 'Añade repositorios de GitHub o plantillas propias, o convierte fuentes de Mihon.',
-    koma3Title: 'Desbloqueo Cloudflare Nativo',
-    koma3Desc: 'Ventana compacta automática que se cierra al validar el desafío.',
-    koma4Title: 'Lectura Sin Conexión y Temas',
-    koma4Desc: 'Descarga capítulos en IndexedDB, elige 4 temas × 6 acentos y exporta en JSON.',
-    studioTitle: 'Pinta Tu Propia Atmósfera de Lectura',
-    studioLead: 'Pulsa cualquier tema o color abajo para transformar esta web en vivo.',
-    studioSurfaceLabel: 'Fondos',
-    studioAccentLabel: 'Acentos',
-    surfaceMidnight: 'Medianoche',
-    surfaceObsidian: 'AMOLED',
-    surfaceTwilight: 'Crepúsculo',
-    surfacePaper: 'Papel Claro',
-    galleryTitle: 'Dentro de la Extensión',
-    galleryLead: 'Haz clic en cualquier captura para verla en detalle.',
-    galExplore: 'Búsqueda Multi-Fuente Unificada',
-    galDetails: 'Capítulos y Descargas Sin Conexión',
-    galSources: 'Repositorios e Inspector en Vivo',
-    galSettings: 'Copias de Seguridad y Preferencias',
-    builderTitle: 'Comparte un Enlace de Repositorio',
-    builderDesc: 'Pega una URL JSON de GitHub abajo para crear un enlace directo para KumoYomi.',
+    navInstall: 'Instalar',
+    toggleTheme: 'Cambiar entre Midnight y Paper',
+    langAria: 'Elegir idioma',
+    menuToggle: 'Abrir menú',
+    headerInstall: 'Instalar',
+    headerOpen: 'Abrir',
+    repoInviteLabel: 'Repositorio listo para añadir',
+    repoInviteOpen: 'Abrir en KumoYomi',
+    heroTitle: 'Lee manga en local desde tu navegador',
+    heroSubhead:
+      'Extensión open source para Firefox y Chrome con fuentes JSON externas, lectura sin conexión y sincronización con Google Drive',
+    heroInstallCta: 'Instalar KumoYomi',
+    heroGithubCta: 'Ver en GitHub',
+    heroOpenCta: 'Abrir KumoYomi',
+    heroOpenRepoCta: 'Abrir y añadir repositorio',
+    heroAddSourcesCta: 'Añadir fuentes',
+    autoLaunchLabel: 'Abrir automáticamente al cargar',
+    countdownMsg: 'Abriendo en {{sec}} s',
+    cancelAutoLaunch: 'Cancelar',
+    openFullscreen: 'Ver captura en pantalla completa',
+    showcaseTitle: 'Diseñado para leer sin distracciones',
+    tabReader: 'Lector',
+    tabLibrary: 'Biblioteca',
+    tabExplore: 'Explorar',
+    tabDetail: 'Ficha y caché',
+    tabSources: 'Fuentes',
+    tabSync: 'Sync Drive',
+    descReader: 'Webtoon continuo, manga de derecha a izquierda, zoom con rueda y atajos de teclado',
+    descLibrary: 'Categorías, contadores de capítulos sin leer y seguimiento de novedades',
+    descExplore: 'Búsqueda paralela en tus fuentes, recuento de capítulos y vista en cuadrícula o lista',
+    descDetail: 'Descargas sin conexión, caché persistente de hasta 5 GB y cambio de fuente',
+    descSources: 'Repositorios JSON externos, cuadrícula de iconos e importación desde Keiyoushi',
+    descSync: 'Sincronización bidireccional mediante tu espacio privado en Google Drive, sin servidores',
+    descPaper: 'Biblioteca en tema Paper cálido para lectura diurna',
+    themesTitle: 'Noche profunda o papel cálido',
+    themesLead: 'Alterna entre ambos ambientes y elige tu color de acento',
+    surfaceLabel: 'Ambiente',
+    accentLabel: 'Color de acento',
+    surfaceMidnight: 'Midnight',
+    surfacePaper: 'Paper',
+    compareAria: 'Comparar los temas Midnight y Paper',
+    pillar1Title: '100 % local',
+    pillar1Desc: 'Tu biblioteca, historial y caché permanecen en tu navegador, sin cuentas ni rastreo',
+    pillar2Title: 'Fuentes externas',
+    pillar2Desc: 'Sin sitios integrados por defecto. Añade un repositorio JSON comunitario o crea el tuyo',
+    pillar3Title: 'Lectura sin conexión',
+    pillar3Desc: 'Caché persistente de hasta 5 GB, precarga de páginas y limpieza automática',
+    pillar4Title: 'Sync Google Drive',
+    pillar4Desc: 'Respaldo directo entre tus dispositivos vía appDataFolder, cero servidores intermedios',
+    installTitle: 'Instalar KumoYomi',
+    firefoxStatus: 'En revisión en AMO',
+    firefoxAmoBtn: 'Página Firefox Add-ons',
+    firefoxZipBtn: 'Descargar ZIP Firefox',
+    firefoxStepsTitle: 'Prueba rápida con el ZIP',
+    firefoxStep1: 'Abre',
+    firefoxStep2: 'Pulsa Este Firefox y luego Cargar complemento temporal',
+    firefoxStep3: 'Selecciona el archivo ZIP descargado',
+    chromeTitle: 'Chrome, Brave y Edge',
+    chromeStatus: 'Instalación manual gratuita',
+    chromeZipBtn: 'Descargar ZIP Chrome',
+    chromeStepsTitle: 'Instalación en 3 pasos',
+    chromeStep1: 'Descomprime el archivo en una carpeta fija',
+    chromeStep2Before: 'Abre',
+    chromeStep2Mid: 'y activa',
+    chromeStep2Term: 'Modo de desarrollador',
+    chromeStep3Before: 'Pulsa',
+    chromeStep3Term: 'Cargar extensión sin empaquetar',
+    copyPath: 'Copiar ruta',
+    sourcesLead: 'KumoYomi empieza vacío. Añade el repositorio oficial de fuentes tras la instalación',
+    copyBtn: 'Copiar',
+    copiedBtn: 'Copiado',
+    addInKumoyomi: 'Añadir en KumoYomi',
+    viewSourcesGithub: 'Ver fuentes en GitHub',
+    builderToggle: 'Generar un enlace para compartir ?add-repo=',
+    builderInputAria: 'URL del repositorio JSON',
     builderCopyBtn: 'Copiar enlace',
-    builderCopiedBtn: '¡Copiado!',
+    footerMeta: 'Open source · MIT',
     footerPrivacy: 'Privacidad',
-    footerAddSource: 'Crear fuente',
+    footerSourcesGuide: 'Guía de fuentes',
+    footerReleases: 'Versiones',
+    closeModal: 'Cerrar',
+    prevImage: 'Captura anterior',
+    nextImage: 'Captura siguiente',
   },
   zh: {
+    pageTitle: 'KumoYomi — 在浏览器本地阅读漫画与条漫',
+    pageDesc: '开源 Firefox 与 Chrome 扩展，支持外部 JSON 源、离线缓存与 Google Drive 同步。',
     skipToContent: '跳至主要内容',
-    navFormats: '阅读模式',
-    navStory: '四格漫画',
-    navThemes: '主题工坊',
-    navScreens: '界面预览',
-    pauseMotion: '暂停或恢复背景动画',
-    pauseMotionShort: '暂停',
-    playMotionShort: '播放',
-    heroBadge: '100% 本地运行 · Firefox 与 Chrome',
-    heroTitle: '属于你的漫画与条漫世界，就在浏览器中。',
-    heroSubtitle:
-      '将 kumoyomi.github.io 收藏为简洁主页入口。无后台服务器、零追踪——接入外部 JSON 书源，流畅通过 Cloudflare 验证，随时离线畅读。',
-    repoInviteTitle: '仓库快捷链接已就绪',
-    repoInviteDesc: '打开 KumoYomi 并在“书源与仓库”中自动填入该链接。',
-    statusChecking: '正在检测 KumoYomi 浏览器扩展...',
-    statusInstalled: '已检测到 KumoYomi v{{version}} 扩展',
-    statusMissing: '当前浏览器尚未检测到 KumoYomi 扩展',
-    launchBtn: '打开 KumoYomi 阅读器',
-    launchRepoBtn: '打开并填入仓库链接',
-    releaseNotesBtn: 'v0.4.2 发布页',
-    autoLaunchLabel: '访问此书签时自动打开 KumoYomi',
-    countdownMsg: '{{sec}} 秒后自动打开 KumoYomi...',
-    cancelAutoLaunch: '留在本页',
-    installFirefoxBtn: '安装 Firefox 版',
-    installChromeBtn: '安装 Chrome 版',
-    sourceGuideBtn: '书源编写指南 ↗',
-    installHint: '已安装但未检测到？启用扩展后刷新一次本页，这里将自动成为一键启动入口。',
-    spreadBubble1: '无广告 · 纯本地极速加载！',
-    formatsTitle: '互动体验：条漫滚动 与 漫画双页翻页',
-    formatsLead: '在这里直接试用两种阅读体验：上下滚动左侧条漫，或点击右侧漫画页面左右两侧翻页。',
-    simWebtoonBadge: '条漫 · 纵向无缝滚动',
-    simWebtoonHint: '在此滚动 ↓',
-    wtScene1: '支持自定义宽度、页间距与智能预加载的顺滑条漫体验。',
-    simMangaBadge: '单页 / 双页 · 左右方向自适应',
-    simPrevPage: '← 左侧 / 上一页',
-    simTapTip: '点击画布左侧或右侧区域即可翻页',
-    simNextPage: '右侧 / 下一页 →',
-    comicTitle: '四格漫画看懂 KumoYomi',
-    comicLead: '无需中心服务器，一切都在您本地的 Firefox 或 Chrome 中运行。',
-    koma1Title: '告别杂乱网页与弹窗',
-    koma1Desc: '网站分散、进度丢失、广告干扰、忘记追更章节。',
-    koma2Title: '接入任意 JSON 书源',
-    koma2Desc: '导入 GitHub 社区仓库或自定义模板，还支持转换 Mihon 书源。',
-    koma3Title: '原生 Cloudflare 解锁',
-    koma3Desc: '独立小窗口验证后自动关闭，Cookie 隔离稳定保存。',
-    koma4Title: '离线缓存与主题定制',
-    koma4Desc: '章节缓存至 IndexedDB，4 种背景 × 6 种主题色，支持 JSON 备份。',
-    studioTitle: '定制专属你的阅读配色氛围',
-    studioLead: '点击下方任意背景与主题色，即刻预览网站与扩展内的视觉切换效果。',
-    studioSurfaceLabel: '背景主题',
-    studioAccentLabel: '主题强调色',
-    surfaceMidnight: '午夜靛蓝',
-    surfaceObsidian: 'AMOLED 黑',
-    surfaceTwilight: '暮光紫',
-    surfacePaper: '暖纸浅色',
-    galleryTitle: '扩展界面实景展示',
-    galleryLead: '点击任意卡片即可查看大图。',
-    galExplore: '多源统一搜索与浏览',
-    galDetails: '章节管理与离线下载',
-    galSources: '书源仓库与实时解析调试',
-    galSettings: '本地备份与自动追更设置',
-    builderTitle: '生成一键书源分享链接',
-    builderDesc: '粘贴任意 GitHub Raw 仓库 JSON 链接，生成可直接呼起 KumoYomi 的快捷网址。',
+    navOverview: '功能预览',
+    navThemes: '主题配色',
+    navInstall: '安装扩展',
+    toggleTheme: '切换暗色与暖纸主题',
+    langAria: '选择语言',
+    menuToggle: '打开菜单',
+    headerInstall: '安装',
+    headerOpen: '打开',
+    repoInviteLabel: '仓库链接已就绪',
+    repoInviteOpen: '在 KumoYomi 中打开',
+    heroTitle: '在浏览器本地阅读漫画与条漫',
+    heroSubhead: '开源 Firefox 与 Chrome 扩展，支持外部 JSON 源、离线缓存与 Google Drive 同步。',
+    heroInstallCta: '安装 KumoYomi',
+    heroGithubCta: '访问 GitHub',
+    heroOpenCta: '打开 KumoYomi',
+    heroOpenRepoCta: '打开并添加仓库',
+    heroAddSourcesCta: '添加书源仓库',
+    autoLaunchLabel: '访问本页时自动打开',
+    countdownMsg: '{{sec}} 秒后打开',
+    cancelAutoLaunch: '取消',
+    openFullscreen: '全屏查看截图',
+    showcaseTitle: '安静专注的本地阅读体验',
+    tabReader: '阅读器',
+    tabLibrary: '书架',
+    tabExplore: '发现',
+    tabDetail: '详情与缓存',
+    tabSources: '书源',
+    tabSync: '云同步',
+    descReader: '支持条漫连续滚动、漫画从右到左翻页、滚轮缩放与键盘快捷键。',
+    descLibrary: '按分类管理收藏、显示未读章节数并后台检查更新。',
+    descExplore: '多书源并行搜索、显示章节数量，并可切换网格或列表视图。',
+    descDetail: '支持离线章节缓存、最高 5 GB 持久存储与一键切换书源。',
+    descSources: '支持外部 JSON 仓库、图标网格视图，并可导入 Keiyoushi 目录。',
+    descSync: '通过个人 Google Drive 私有空间双向同步，无需中间服务器。',
+    descPaper: '暖纸浅色主题书架，适合白天长时间阅读。',
+    themesTitle: '深夜暗色或暖纸浅色',
+    themesLead: '在两种阅读氛围间切换，并自由挑选强调色。',
+    surfaceLabel: '界面氛围',
+    accentLabel: '强调色',
+    surfaceMidnight: 'Midnight',
+    surfacePaper: 'Paper',
+    compareAria: '对比 Midnight 与 Paper 主题',
+    pillar1Title: '完全本地运行',
+    pillar1Desc: '书架、阅读记录与缓存均保存在本地浏览器中，无需账号与追踪。',
+    pillar2Title: '外部书源架构',
+    pillar2Desc: '默认不内置任何站点，可按需添加社区 JSON 仓库或自行编写。',
+    pillar3Title: '离线阅读缓存',
+    pillar3Desc: '最高可调 5 GB 持久缓存，支持页面预加载与自动清理。',
+    pillar4Title: 'Google Drive 同步',
+    pillar4Desc: '通过 appDataFolder 在多设备间直接同步，零中间服务器。',
+    installTitle: '安装 KumoYomi',
+    firefoxStatus: 'AMO 审核中',
+    firefoxAmoBtn: 'Firefox 附加组件页',
+    firefoxZipBtn: '下载 Firefox ZIP',
+    firefoxStepsTitle: '使用 ZIP 快速体验',
+    firefoxStep1: '打开',
+    firefoxStep2: '进入“此 Firefox”并点击“临时载入附加组件”',
+    firefoxStep3: '选择刚下载的 ZIP 压缩包',
+    chromeTitle: 'Chrome、Brave 与 Edge',
+    chromeStatus: '免费手动安装',
+    chromeZipBtn: '下载 Chrome ZIP',
+    chromeStepsTitle: '三步完成安装',
+    chromeStep1: '将压缩包解压至固定文件夹',
+    chromeStep2Before: '打开',
+    chromeStep2Mid: '并开启',
+    chromeStep2Term: '开发者模式',
+    chromeStep3Before: '点击',
+    chromeStep3Term: '加载已解压的扩展程序',
+    copyPath: '复制地址',
+    sourcesLead: 'KumoYomi 安装后默认为空，请按需添加官方书源仓库。',
+    copyBtn: '复制',
+    copiedBtn: '已复制',
+    addInKumoyomi: '添加到 KumoYomi',
+    viewSourcesGithub: '在 GitHub 查看书源',
+    builderToggle: '生成 ?add-repo= 分享链接',
+    builderInputAria: 'JSON 仓库地址',
     builderCopyBtn: '复制链接',
-    builderCopiedBtn: '已复制！',
+    footerMeta: '开源项目 · MIT',
     footerPrivacy: '隐私说明',
-    footerAddSource: '开发书源',
+    footerSourcesGuide: '书源指南',
+    footerReleases: '版本发布',
+    closeModal: '关闭',
+    prevImage: '上一张截图',
+    nextImage: '下一张截图',
   },
 };
 
-const MANGA_SPREADS = [
+const SHOWCASE_TABS = [
   {
-    left: {
-      num: 'P.01',
-      label: 'ACT I',
-      artBg: 'linear-gradient(140deg, #1e1b4b, #4338ca)',
-      title: 'KUMO-YOMI',
-      sfx: 'バサッ!!',
-    },
-    right: {
-      num: 'P.02',
-      label: 'OPEN',
-      artBg: 'linear-gradient(140deg, #be185d, #6366f1)',
-      title: 'CLICK SIDES TO TURN PAGES',
-      sfx: 'めくり!',
-    },
+    id: 'reader',
+    src: './assets/screenshots/02-reader-webtoon.webp',
+    captionKey: 'descReader',
+    keycaps: ['←', '→', 'F', '?'],
   },
   {
-    left: {
-      num: 'P.03',
-      label: 'SPEED',
-      artBg: 'linear-gradient(140deg, #0369a1, #06b6d4)',
-      title: 'ANTI-HOTLINK DNR + TABPROXY',
-      sfx: 'シュッ!!',
-    },
-    right: {
-      num: 'P.04',
-      label: 'CLEAR',
-      artBg: 'linear-gradient(140deg, #047857, #10b981)',
-      title: 'CLOUDFLARE POPUP AUTO-HIDE',
-      sfx: 'ピカッ!',
-    },
+    id: 'library',
+    src: './assets/screenshots/01-library-midnight.webp',
+    captionKey: 'descLibrary',
+    keycaps: ['Ctrl K'],
   },
   {
-    left: {
-      num: 'P.05',
-      label: 'VAULT',
-      artBg: 'linear-gradient(140deg, #6d28d9, #d946ef)',
-      title: 'INDEXEDDB OFFLINE CACHE',
-      sfx: 'ドン!',
-    },
-    right: {
-      num: 'P.06',
-      label: 'FIN',
-      artBg: 'linear-gradient(140deg, #b45309, #f43f5e)',
-      title: 'BOOKMARK & LAUNCH ANYTIME',
-      sfx: '完 ★',
-    },
+    id: 'explore',
+    src: './assets/screenshots/03-explore.webp',
+    captionKey: 'descExplore',
+    keycaps: [],
+  },
+  {
+    id: 'detail',
+    src: './assets/screenshots/04-manga-detail.webp',
+    captionKey: 'descDetail',
+    keycaps: [],
+  },
+  {
+    id: 'sources',
+    src: './assets/screenshots/05-sources-grid.webp',
+    captionKey: 'descSources',
+    keycaps: [],
+  },
+  {
+    id: 'sync',
+    src: './assets/screenshots/06-settings-sync.webp',
+    captionKey: 'descSync',
+    keycaps: [],
   },
 ];
 
+const LIGHTBOX_ITEMS = [
+  ...SHOWCASE_TABS.map((item) => ({ src: item.src, captionKey: item.captionKey })),
+  { src: './assets/screenshots/07-library-paper.webp', captionKey: 'descPaper' },
+];
+
+const VALID_THEMES = new Set(['dark', 'paper']);
+const VALID_ACCENTS = new Set(['crimson', 'indigo', 'sky', 'emerald', 'amber', 'violet']);
+
+const urlParams = new URLSearchParams(window.location.search);
+const pendingRepoUrl = (urlParams.get('add-repo') || urlParams.get('repo') || '').trim();
+const targetRouteHash = pendingRepoUrl
+  ? `#/sources?add-repo=${encodeURIComponent(pendingRepoUrl)}`
+  : '#/library';
+const officialSourcesRouteHash = `#/sources?add-repo=${encodeURIComponent(OFFICIAL_SOURCES_REPO)}`;
+
 let currentLang = detectInitialLang();
-let currentSpread = 0;
-let autoLaunchTimer = null;
+let currentTheme = detectInitialTheme();
+let currentAccent = detectInitialAccent();
+let activeTabId = 'reader';
+let activeLightboxIndex = 0;
 let installedVersion = null;
+let autoLaunchInterval = null;
+let autoLaunchTimeout = null;
+let splitPercent = 50;
 
 function detectInitialLang() {
+  const paramLang = (urlParams.get('lang') || '').toLowerCase();
+  if (paramLang && TRANSLATIONS[paramLang]) return paramLang;
   try {
     const saved = localStorage.getItem(LANG_KEY);
     if (saved && TRANSLATIONS[saved]) return saved;
   } catch {
-    // Ignore storage errors
+    // Ignore storage access errors
   }
   const nav = (navigator.language || 'en').toLowerCase();
   if (nav.startsWith('fr')) return 'fr';
@@ -360,72 +452,199 @@ function detectInitialLang() {
   return 'en';
 }
 
+function detectInitialTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved && VALID_THEMES.has(saved)) return saved;
+  } catch {
+    // Ignore storage access errors
+  }
+  return 'dark';
+}
+
+function detectInitialAccent() {
+  try {
+    const saved = localStorage.getItem(ACCENT_KEY);
+    if (saved && VALID_ACCENTS.has(saved)) return saved;
+  } catch {
+    // Ignore storage access errors
+  }
+  return 'crimson';
+}
+
 function t(key, vars = {}) {
   const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-  let text = dict[key] || TRANSLATIONS.en[key] || key;
+  let value = dict[key] ?? TRANSLATIONS.en[key] ?? key;
   for (const [k, v] of Object.entries(vars)) {
-    text = text.replaceAll(`{{${k}}}`, String(v));
+    value = value.replaceAll(`{{${k}}}`, String(v));
   }
-  return text;
+  return value;
 }
 
 function applyTranslations() {
-  document.documentElement.lang = currentLang;
+  document.documentElement.lang = currentLang === 'zh' ? 'zh-Hans' : currentLang;
+  document.title = t('pageTitle');
+  const descMeta = document.querySelector('meta[name="description"]');
+  if (descMeta) descMeta.setAttribute('content', t('pageDesc'));
+
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     if (key) el.textContent = t(key);
   });
-  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
-    const key = el.getAttribute('data-i18n-title');
-    if (key) el.setAttribute('title', t(key));
+
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-aria');
+    if (key) el.setAttribute('aria-label', t(key));
   });
-  document.querySelectorAll('.lang-switcher button').forEach((btn) => {
-    btn.classList.toggle('is-active', btn.dataset.lang === currentLang);
-  });
+
+  const compareHandle = document.getElementById('compare-handle');
+  if (compareHandle) compareHandle.setAttribute('aria-label', t('compareAria'));
+
+  const langSelect = document.getElementById('lang-select');
+  if (langSelect) langSelect.value = currentLang;
+
+  renderActiveShowcaseCaption();
   updatePortalUI();
+  updateLightboxCaption();
 }
 
-const urlParams = new URLSearchParams(window.location.search);
-const pendingRepoUrl = urlParams.get('add-repo') || urlParams.get('repo') || '';
-const targetRouteHash = pendingRepoUrl
-  ? `#/sources?add-repo=${encodeURIComponent(pendingRepoUrl)}`
-  : '#/library';
+function setTheme(theme, { moveSlider = false } = {}) {
+  if (!VALID_THEMES.has(theme)) return;
+  currentTheme = theme;
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme === 'paper' ? 'light' : 'dark';
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // Ignore storage access errors
+  }
 
-function getLaunchBtnLabel() {
-  return pendingRepoUrl ? t('launchRepoBtn') : t('launchBtn');
-}
+  document.querySelectorAll('[data-theme-pick]').forEach((btn) => {
+    const active = btn.getAttribute('data-theme-pick') === theme;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
 
-function updatePortalUI() {
-  const dock = document.getElementById('portal-dock');
-  const statusEl = document.getElementById('portal-status-text');
-  const installedBox = document.getElementById('portal-installed');
-  const missingBox = document.getElementById('portal-missing');
-  const launchBtnText = document.querySelector('#launch-ext-btn [data-i18n="launchBtn"]');
-
-  if (installedVersion) {
-    dock.dataset.state = 'installed';
-    statusEl.textContent = t('statusInstalled', { version: installedVersion });
-    installedBox.hidden = false;
-    missingBox.hidden = true;
-    if (launchBtnText) launchBtnText.textContent = getLaunchBtnLabel();
-  } else {
-    dock.dataset.state = 'missing';
-    statusEl.textContent = t('statusMissing');
-    installedBox.hidden = true;
-    missingBox.hidden = false;
+  if (moveSlider) {
+    animateSplitTo(theme === 'dark' ? 76 : 24);
   }
 }
 
-function launchExtension() {
+function setAccent(accent) {
+  if (!VALID_ACCENTS.has(accent)) return;
+  currentAccent = accent;
+  document.documentElement.dataset.accent = accent;
+  try {
+    localStorage.setItem(ACCENT_KEY, accent);
+  } catch {
+    // Ignore storage access errors
+  }
+
+  document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
+    const active = btn.getAttribute('data-accent-pick') === accent;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
+
+/* ==========================================================================
+   Live Extension Launcher Handshake
+   ========================================================================== */
+
+function launchExtension(routeHash = targetRouteHash) {
   window.postMessage(
-    { type: 'KUMOYOMI_LAUNCH', routeHash: targetRouteHash },
+    { type: 'KUMOYOMI_LAUNCH', routeHash },
     window.location.origin,
   );
 }
 
+function updatePortalUI() {
+  const missingActions = document.getElementById('hero-actions-missing');
+  const installedActions = document.getElementById('hero-actions-installed');
+  const statusRow = document.getElementById('hero-status-row');
+  const versionText = document.getElementById('hero-version-text');
+  const launchBtn = document.getElementById('launch-ext-btn');
+  const headerCta = document.getElementById('header-cta');
+  const repoInviteLaunch = document.getElementById('repo-invite-launch');
+  const repoInviteInstall = document.getElementById('repo-invite-install');
+  const officialLaunch = document.getElementById('official-repo-launch');
+  const officialGithub = document.getElementById('official-repo-github');
+
+  if (installedVersion) {
+    if (missingActions) missingActions.hidden = true;
+    if (installedActions) installedActions.hidden = false;
+    if (statusRow) statusRow.hidden = false;
+    if (versionText) {
+      const clean = String(installedVersion).replace(/^v/i, '');
+      versionText.textContent = `v${clean}`;
+    }
+    if (launchBtn) {
+      launchBtn.textContent = pendingRepoUrl ? t('heroOpenRepoCta') : t('heroOpenCta');
+    }
+    if (headerCta) {
+      headerCta.textContent = t('headerOpen');
+      headerCta.setAttribute('href', '#top');
+    }
+    if (repoInviteLaunch) repoInviteLaunch.hidden = false;
+    if (repoInviteInstall) repoInviteInstall.hidden = true;
+    if (officialLaunch) officialLaunch.hidden = false;
+    if (officialGithub) officialGithub.hidden = true;
+  } else {
+    if (missingActions) missingActions.hidden = false;
+    if (installedActions) installedActions.hidden = true;
+    if (statusRow) statusRow.hidden = true;
+    if (headerCta) {
+      headerCta.textContent = t('headerInstall');
+      headerCta.setAttribute('href', '#install');
+    }
+    if (repoInviteLaunch) repoInviteLaunch.hidden = true;
+    if (repoInviteInstall) repoInviteInstall.hidden = false;
+    if (officialLaunch) officialLaunch.hidden = true;
+    if (officialGithub) officialGithub.hidden = false;
+  }
+}
+
+function cancelAutoLaunch() {
+  if (autoLaunchInterval) {
+    clearInterval(autoLaunchInterval);
+    autoLaunchInterval = null;
+  }
+  if (autoLaunchTimeout) {
+    clearTimeout(autoLaunchTimeout);
+    autoLaunchTimeout = null;
+  }
+  const countdownEl = document.getElementById('autolaunch-countdown');
+  if (countdownEl) countdownEl.hidden = true;
+}
+
+function startAutoLaunchCountdown() {
+  const countdownEl = document.getElementById('autolaunch-countdown');
+  const textEl = document.getElementById('countdown-text');
+  if (!countdownEl || !textEl) return;
+
+  let remainingMs = 1500;
+  const formatSec = (ms) => (ms / 1000).toFixed(1);
+
+  countdownEl.hidden = false;
+  textEl.textContent = t('countdownMsg', { sec: formatSec(remainingMs) });
+
+  autoLaunchInterval = setInterval(() => {
+    remainingMs = Math.max(0, remainingMs - 500);
+    if (remainingMs > 0) {
+      textEl.textContent = t('countdownMsg', { sec: formatSec(remainingMs) });
+    }
+  }, 500);
+
+  autoLaunchTimeout = setTimeout(() => {
+    cancelAutoLaunch();
+    launchExtension(targetRouteHash);
+  }, 1500);
+}
+
 function markInstalled(version) {
-  if (installedVersion === version) return;
-  installedVersion = version || '0.4.2';
+  const nextVersion = version || DEFAULT_VERSION;
+  if (installedVersion === nextVersion) return;
+  installedVersion = nextVersion;
   updatePortalUI();
 
   const autoCheckbox = document.getElementById('autolaunch-checkbox');
@@ -433,251 +652,495 @@ function markInstalled(version) {
   try {
     autoEnabled = localStorage.getItem(AUTOLAUNCH_KEY) === '1';
   } catch {
-    // Ignore storage errors
+    // Ignore storage access errors
   }
   if (autoCheckbox) autoCheckbox.checked = autoEnabled;
 
-  if (autoEnabled && !window.location.hash.includes('stay') && !autoLaunchTimer) {
+  if (autoEnabled && !window.location.hash.includes('stay') && !autoLaunchTimeout) {
     startAutoLaunchCountdown();
   }
 }
 
-function startAutoLaunchCountdown() {
-  const banner = document.getElementById('autolaunch-countdown');
-  const textEl = document.getElementById('countdown-text');
-  let remaining = 2;
-  banner.hidden = false;
-  textEl.textContent = t('countdownMsg', { sec: remaining });
+/* ==========================================================================
+   Showcase Tabs
+   ========================================================================== */
 
-  autoLaunchTimer = setInterval(() => {
-    remaining -= 1;
-    if (remaining <= 0) {
-      clearInterval(autoLaunchTimer);
-      autoLaunchTimer = null;
-      banner.hidden = true;
-      launchExtension();
-    } else {
-      textEl.textContent = t('countdownMsg', { sec: remaining });
+function renderActiveShowcaseCaption() {
+  const tab = SHOWCASE_TABS.find((item) => item.id === activeTabId) || SHOWCASE_TABS[0];
+  const captionEl = document.getElementById('showcase-caption-text');
+  const keycapsEl = document.getElementById('showcase-keycaps');
+
+  if (captionEl) captionEl.textContent = t(tab.captionKey);
+  if (keycapsEl) {
+    keycapsEl.innerHTML = '';
+    for (const key of tab.keycaps) {
+      const kbd = document.createElement('kbd');
+      kbd.textContent = key;
+      keycapsEl.appendChild(kbd);
     }
-  }, 1000);
-}
-
-function renderMangaSpread() {
-  const book = document.getElementById('manga-book');
-  const readout = document.getElementById('sim-page-readout');
-  const spread = MANGA_SPREADS[currentSpread];
-  if (!book || !spread) return;
-
-  book.innerHTML = `
-    <div class="manga-leaf">
-      <div class="leaf-meta"><span>${spread.left.num}</span><span>${spread.left.label}</span></div>
-      <div class="leaf-art-box" style="background:${spread.left.artBg}">${spread.left.title}</div>
-      <div class="leaf-meta"><span>${spread.left.sfx}</span><span>KUMOYOMI</span></div>
-    </div>
-    <div class="manga-leaf">
-      <div class="leaf-meta"><span>${spread.right.num}</span><span>${spread.right.label}</span></div>
-      <div class="leaf-art-box" style="background:${spread.right.artBg}">${spread.right.title}</div>
-      <div class="leaf-meta"><span>${spread.right.sfx}</span><span>SPREAD ${currentSpread + 1}</span></div>
-    </div>
-  `;
-  if (readout) {
-    readout.textContent = `${currentSpread + 1} / ${MANGA_SPREADS.length}`;
+    keycapsEl.hidden = tab.keycaps.length === 0;
   }
 }
 
-function stepMangaSpread(delta) {
-  currentSpread = (currentSpread + delta + MANGA_SPREADS.length) % MANGA_SPREADS.length;
-  renderMangaSpread();
+function selectShowcaseTab(tabId) {
+  const tab = SHOWCASE_TABS.find((item) => item.id === tabId);
+  if (!tab) return;
+  activeTabId = tabId;
+
+  document.querySelectorAll('.showcase-tab').forEach((btn) => {
+    const isActive = btn.getAttribute('data-tab') === tabId;
+    btn.classList.toggle('is-active', isActive);
+    btn.setAttribute('aria-selected', String(isActive));
+  });
+
+  document.querySelectorAll('[data-stage-img]').forEach((img) => {
+    img.classList.toggle('is-active', img.getAttribute('data-stage-img') === tabId);
+  });
+
+  const panel = document.getElementById('showcase-panel');
+  if (panel) panel.setAttribute('aria-labelledby', `tab-${tabId}`);
+
+  renderActiveShowcaseCaption();
 }
+
+/* ==========================================================================
+   Pixel-Aligned Midnight / Paper Comparison Slider
+   ========================================================================== */
+
+let splitAnimFrame = null;
+
+function setSplit(value) {
+  splitPercent = Math.max(0, Math.min(100, value));
+  const stage = document.getElementById('compare-stage');
+  const handle = document.getElementById('compare-handle');
+  const pillLeft = document.getElementById('compare-pill-left');
+  const pillRight = document.getElementById('compare-pill-right');
+
+  if (stage) stage.style.setProperty('--split', `${splitPercent.toFixed(2)}%`);
+  if (handle) handle.setAttribute('aria-valuenow', String(Math.round(splitPercent)));
+  if (pillLeft) pillLeft.classList.toggle('is-hidden', splitPercent < 18);
+  if (pillRight) pillRight.classList.toggle('is-hidden', splitPercent > 82);
+}
+
+function animateSplitTo(target) {
+  if (splitAnimFrame) cancelAnimationFrame(splitAnimFrame);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    setSplit(target);
+    return;
+  }
+  const start = splitPercent;
+  const delta = target - start;
+  const startTime = performance.now();
+  const duration = 260;
+
+  function tick(now) {
+    const progress = Math.min(1, (now - startTime) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    setSplit(start + delta * eased);
+    if (progress < 1) {
+      splitAnimFrame = requestAnimationFrame(tick);
+    } else {
+      splitAnimFrame = null;
+    }
+  }
+  splitAnimFrame = requestAnimationFrame(tick);
+}
+
+function initCompareSlider() {
+  const stage = document.getElementById('compare-stage');
+  const handle = document.getElementById('compare-handle');
+  if (!stage || !handle) return;
+
+  let dragging = false;
+
+  const updateFromClientX = (clientX) => {
+    const rect = stage.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setSplit(pct);
+  };
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (splitAnimFrame) {
+      cancelAnimationFrame(splitAnimFrame);
+      splitAnimFrame = null;
+    }
+    dragging = true;
+    stage.setPointerCapture(e.pointerId);
+    updateFromClientX(e.clientX);
+  });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    updateFromClientX(e.clientX);
+  });
+
+  const endDrag = () => {
+    dragging = false;
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  handle.addEventListener('keydown', (e) => {
+    const step = e.shiftKey ? 1 : 5;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setSplit(splitPercent - step);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      setSplit(splitPercent + step);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      setSplit(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      setSplit(100);
+    }
+  });
+
+  setSplit(50);
+}
+
+/* ==========================================================================
+   Lightbox Modal
+   ========================================================================== */
+
+function updateLightboxCaption() {
+  const item = LIGHTBOX_ITEMS[activeLightboxIndex];
+  const caption = document.getElementById('lightbox-caption');
+  const counter = document.getElementById('lightbox-counter');
+  if (!item) return;
+  if (caption) caption.textContent = t(item.captionKey);
+  if (counter) counter.textContent = `${activeLightboxIndex + 1} / ${LIGHTBOX_ITEMS.length}`;
+}
+
+function showLightboxAt(index) {
+  activeLightboxIndex = (index + LIGHTBOX_ITEMS.length) % LIGHTBOX_ITEMS.length;
+  const item = LIGHTBOX_ITEMS[activeLightboxIndex];
+  const img = document.getElementById('lightbox-img');
+  if (img && item) {
+    img.src = item.src;
+    img.alt = t(item.captionKey);
+  }
+  updateLightboxCaption();
+}
+
+function openLightbox(index) {
+  const dialog = document.getElementById('lightbox-dialog');
+  if (!dialog) return;
+  showLightboxAt(index);
+  if (!dialog.open) dialog.showModal();
+}
+
+/* ==========================================================================
+   GitHub Releases Latest Asset Refresh
+   ========================================================================== */
+
+async function refreshLatestRelease() {
+  try {
+    const response = await fetch(RELEASES_API_URL, {
+      headers: { Accept: 'application/vnd.github+json' },
+    });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!data || typeof data !== 'object') return;
+
+    const tag = typeof data.tag_name === 'string' && data.tag_name.trim() ? data.tag_name.trim() : `v${DEFAULT_VERSION}`;
+    const releaseMeta = document.getElementById('release-meta');
+    if (releaseMeta) {
+      releaseMeta.textContent = `${tag} · MIT`;
+    }
+
+    const assets = Array.isArray(data.assets) ? data.assets : [];
+    const firefoxAsset = assets.find((a) => {
+      const name = String(a?.name || '').toLowerCase();
+      return name.includes('firefox') && (name.endsWith('.zip') || name.endsWith('.xpi'));
+    });
+    const chromeAsset = assets.find((a) => {
+      const name = String(a?.name || '').toLowerCase();
+      return (name.includes('chrome') || name.includes('chromium')) && name.endsWith('.zip');
+    });
+
+    const firefoxBtn = document.getElementById('download-firefox-zip');
+    const chromeBtn = document.getElementById('download-chrome-zip');
+    if (firefoxBtn && firefoxAsset?.browser_download_url) {
+      firefoxBtn.href = firefoxAsset.browser_download_url;
+    }
+    if (chromeBtn && chromeAsset?.browser_download_url) {
+      chromeBtn.href = chromeAsset.browser_download_url;
+    }
+  } catch {
+    // Keep clean v0.6.0 + releases/latest fallback silently
+  }
+}
+
+/* ==========================================================================
+   Clipboard Helper
+   ========================================================================== */
+
+async function copyText(text) {
+  if (!text) return false;
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/* ==========================================================================
+   Initialization
+   ========================================================================== */
 
 function initSite() {
-  // Show ?add-repo= invite card if URL carries one
+  setTheme(currentTheme);
+  setAccent(currentAccent);
+
+  // ?add-repo= banner
   if (pendingRepoUrl) {
-    const card = document.getElementById('repo-invite-card');
-    const urlCode = document.getElementById('repo-invite-url');
-    if (card && urlCode) {
-      urlCode.textContent = pendingRepoUrl;
-      card.hidden = false;
+    const banner = document.getElementById('repo-invite-banner');
+    const urlEl = document.getElementById('repo-invite-url');
+    if (banner && urlEl) {
+      urlEl.textContent = pendingRepoUrl;
+      banner.hidden = false;
     }
   }
 
-  // Language switcher
-  document.querySelectorAll('.lang-switcher button').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      currentLang = btn.dataset.lang || 'en';
+  // Header scroll border state
+  const header = document.getElementById('site-header');
+  const syncHeaderScroll = () => {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 24);
+  };
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+  syncHeaderScroll();
+
+  // Mobile nav drawer
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileDrawer = document.getElementById('mobile-nav-drawer');
+  const closeMobileMenu = () => {
+    if (!menuBtn || !mobileDrawer) return;
+    menuBtn.setAttribute('aria-expanded', 'false');
+    mobileDrawer.hidden = true;
+    header?.classList.remove('is-menu-open');
+  };
+  menuBtn?.addEventListener('click', () => {
+    if (!mobileDrawer) return;
+    const nextOpen = menuBtn.getAttribute('aria-expanded') !== 'true';
+    menuBtn.setAttribute('aria-expanded', String(nextOpen));
+    mobileDrawer.hidden = !nextOpen;
+    header?.classList.toggle('is-menu-open', nextOpen);
+  });
+  mobileDrawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMobileMenu);
+  });
+
+  // Language selector
+  const langSelect = document.getElementById('lang-select');
+  langSelect?.addEventListener('change', (e) => {
+    const next = e.target?.value;
+    if (next && TRANSLATIONS[next]) {
+      currentLang = next;
       try {
         localStorage.setItem(LANG_KEY, currentLang);
       } catch {
-        // Ignore storage errors
+        // Ignore storage access errors
       }
       applyTranslations();
-    });
+    }
   });
 
-  // Pause / resume ambient motion button (WCAG 2.2.2)
-  const motionBtn = document.getElementById('motion-toggle');
-  const motionIcon = document.getElementById('motion-toggle-icon');
-  const motionText = document.getElementById('motion-toggle-text');
-  motionBtn?.addEventListener('click', () => {
-    const paused = document.body.classList.toggle('motion-paused');
-    if (motionIcon) motionIcon.textContent = paused ? '▶' : '⏸';
-    if (motionText) motionText.textContent = t(paused ? 'playMotionShort' : 'pauseMotionShort');
+  // Header theme toggle button
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    setTheme(currentTheme === 'dark' ? 'paper' : 'dark');
   });
 
-  // Extension launcher bridge detection
+  // Header CTA acts as direct launcher when extension is detected
+  document.getElementById('header-cta')?.addEventListener('click', (e) => {
+    if (installedVersion) {
+      e.preventDefault();
+      launchExtension(targetRouteHash);
+    }
+  });
+
+  // Extension launcher protocol (100% compatible with launcher.content.ts)
   const alreadyAttr = document.documentElement.dataset.kumoyomiInstalled;
   if (alreadyAttr) {
     markInstalled(alreadyAttr);
   }
   window.addEventListener('kumoyomi:ready', (e) => {
-    const version = e?.detail?.version || '0.4.2';
-    markInstalled(version);
+    markInstalled(e?.detail?.version || DEFAULT_VERSION);
   });
   window.addEventListener('message', (event) => {
     if (event.source !== window || event.origin !== window.location.origin) return;
     if (event.data?.type === 'KUMOYOMI_PONG') {
-      markInstalled(event.data.version || '0.4.2');
+      markInstalled(event.data.version || DEFAULT_VERSION);
+    } else if (event.data?.type === 'KUMOYOMI_LAUNCHED') {
+      cancelAutoLaunch();
     }
   });
   window.postMessage({ type: 'KUMOYOMI_PING' }, window.location.origin);
 
-  // Fallback status update after ping timeout if not detected
-  setTimeout(() => {
-    if (!installedVersion) updatePortalUI();
-  }, 350);
+  // Launch buttons
+  document.getElementById('launch-ext-btn')?.addEventListener('click', () => {
+    launchExtension(targetRouteHash);
+  });
+  document.getElementById('launch-sources-btn')?.addEventListener('click', () => {
+    launchExtension(officialSourcesRouteHash);
+  });
+  document.getElementById('repo-invite-launch')?.addEventListener('click', () => {
+    launchExtension(targetRouteHash);
+  });
+  document.getElementById('official-repo-launch')?.addEventListener('click', () => {
+    launchExtension(officialSourcesRouteHash);
+  });
 
-  document.getElementById('launch-ext-btn')?.addEventListener('click', launchExtension);
-
+  // Auto-launch toggle & cancel
   document.getElementById('autolaunch-checkbox')?.addEventListener('change', (e) => {
     const checked = Boolean(e.target?.checked);
     try {
       localStorage.setItem(AUTOLAUNCH_KEY, checked ? '1' : '0');
     } catch {
-      // Ignore storage errors
+      // Ignore storage access errors
+    }
+    if (!checked) cancelAutoLaunch();
+  });
+  document.getElementById('cancel-autolaunch')?.addEventListener('click', cancelAutoLaunch);
+
+  // ?add-repo= copy button
+  const repoInviteCopy = document.getElementById('repo-invite-copy');
+  repoInviteCopy?.addEventListener('click', async () => {
+    if (await copyText(pendingRepoUrl)) {
+      repoInviteCopy.textContent = t('copiedBtn');
+      setTimeout(() => {
+        repoInviteCopy.textContent = t('copyBtn');
+      }, 1600);
     }
   });
 
-  document.getElementById('cancel-autolaunch')?.addEventListener('click', () => {
-    if (autoLaunchTimer) {
-      clearInterval(autoLaunchTimer);
-      autoLaunchTimer = null;
-    }
-    const banner = document.getElementById('autolaunch-countdown');
-    if (banner) banner.hidden = true;
-  });
-
-  // Manga Interactive Spread Simulator
-  renderMangaSpread();
-  document.getElementById('sim-prev')?.addEventListener('click', () => stepMangaSpread(-1));
-  document.getElementById('sim-next')?.addEventListener('click', () => stepMangaSpread(1));
-  document.getElementById('manga-stage')?.addEventListener('click', (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const rel = (e.clientX - rect.left) / Math.max(1, rect.width);
-    if (rel < 0.5) stepMangaSpread(-1);
-    else stepMangaSpread(1);
-  });
-
-  // Live Theme Studio Playground
-  document.querySelectorAll('[data-surface-pick]').forEach((btn) => {
+  // Showcase tabs + keyboard arrow navigation
+  const tabsList = document.getElementById('showcase-tabs');
+  tabsList?.querySelectorAll('.showcase-tab').forEach((btn, idx, allBtns) => {
     btn.addEventListener('click', () => {
-      const val = btn.getAttribute('data-surface-pick') || 'midnight';
-      document.documentElement.dataset.surface = val;
-      document.documentElement.style.colorScheme = val === 'paper' ? 'light' : 'dark';
-      document.querySelectorAll('[data-surface-pick]').forEach((b) =>
-        b.classList.toggle('is-active', b === btn),
-      );
+      const id = btn.getAttribute('data-tab');
+      if (id) selectShowcaseTab(id);
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const delta = e.key === 'ArrowRight' ? 1 : -1;
+      const nextBtn = allBtns[(idx + delta + allBtns.length) % allBtns.length];
+      nextBtn.focus();
+      const id = nextBtn.getAttribute('data-tab');
+      if (id) selectShowcaseTab(id);
+    });
+  });
+
+  // Hero & Showcase lightbox triggers
+  document.getElementById('hero-window-btn')?.addEventListener('click', () => {
+    openLightbox(currentTheme === 'paper' ? LIGHTBOX_ITEMS.length - 1 : 1);
+  });
+  document.getElementById('showcase-stage-btn')?.addEventListener('click', () => {
+    const idx = SHOWCASE_TABS.findIndex((item) => item.id === activeTabId);
+    openLightbox(idx >= 0 ? idx : 0);
+  });
+
+  // Theme & Accent controls in #themes
+  document.querySelectorAll('[data-theme-pick]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-theme-pick');
+      if (val) setTheme(val, { moveSlider: true });
     });
   });
 
   document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const val = btn.getAttribute('data-accent-pick') || 'aurora';
-      document.documentElement.dataset.accent = val;
-      document.querySelectorAll('[data-accent-pick]').forEach((b) =>
-        b.classList.toggle('is-active', b === btn),
-      );
+      const val = btn.getAttribute('data-accent-pick');
+      if (val) setAccent(val);
     });
   });
 
-  // Top-layer native Dialog Lightbox
-  const dialog = document.getElementById('lightbox-dialog');
-  const dialogImg = document.getElementById('lightbox-img');
-  document.querySelectorAll('[data-lightbox]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const src = btn.getAttribute('data-lightbox');
-      if (src && dialogImg && dialog) {
-        dialogImg.src = src;
-        dialog.showModal();
+  initCompareSlider();
+
+  // Inline micro copy buttons (about:debugging & chrome://extensions)
+  document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const value = btn.getAttribute('data-copy-text') || '';
+      if (await copyText(value)) {
+        btn.classList.add('is-copied');
+        setTimeout(() => {
+          btn.classList.remove('is-copied');
+        }, 1600);
       }
     });
   });
-  document.getElementById('lightbox-close')?.addEventListener('click', () => dialog?.close());
-  dialog?.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close();
+
+  // Official sources copy button
+  const copyOfficialBtn = document.getElementById('copy-official-repo');
+  copyOfficialBtn?.addEventListener('click', async () => {
+    if (await copyText(OFFICIAL_SOURCES_REPO)) {
+      copyOfficialBtn.textContent = t('copiedBtn');
+      setTimeout(() => {
+        copyOfficialBtn.textContent = t('copyBtn');
+      }, 1600);
+    }
   });
 
-  // Smart Repo Link Builder
+  // Collapsible ?add-repo= link builder
   const repoInput = document.getElementById('repo-link-input');
   const linkPreview = document.getElementById('smart-link-preview');
-  const copyBtn = document.getElementById('copy-smart-link');
+  const copySmartBtn = document.getElementById('copy-smart-link');
 
-  function updateLinkPreview() {
+  const updateLinkPreview = () => {
     const val = (repoInput?.value || '').trim();
     const full = val
       ? `https://kumoyomi.github.io/?add-repo=${encodeURIComponent(val)}`
       : 'https://kumoyomi.github.io/?add-repo=...';
     if (linkPreview) linkPreview.textContent = full;
     return val ? full : '';
-  }
+  };
 
   repoInput?.addEventListener('input', updateLinkPreview);
-  copyBtn?.addEventListener('click', async () => {
+  copySmartBtn?.addEventListener('click', async () => {
     const url = updateLinkPreview();
     if (!url) {
       repoInput?.focus();
       return;
     }
-    try {
-      await navigator.clipboard.writeText(url);
-      const label = copyBtn.querySelector('[data-i18n]');
-      if (label) {
-        label.textContent = t('builderCopiedBtn');
-        setTimeout(() => {
-          label.textContent = t('builderCopyBtn');
-        }, 1600);
-      }
-    } catch {
-      // Clipboard blocked in non-focused context
+    if (await copyText(url)) {
+      copySmartBtn.textContent = t('copiedBtn');
+      setTimeout(() => {
+        copySmartBtn.textContent = t('builderCopyBtn');
+      }, 1600);
     }
   });
 
-  // Scroll-reveal fallback for browsers lacking native scroll-driven animation-timeline
-  if (
-    !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
-    window.matchMedia('(prefers-reduced-motion: no-preference)').matches
-  ) {
-    const els = document.querySelectorAll('.scroll-reveal');
-    els.forEach((el) => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(24px)';
-      el.style.transition = 'opacity 420ms ease-out, transform 420ms ease-out';
-    });
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.12 },
-    );
-    els.forEach((el) => observer.observe(el));
-  }
+  // Lightbox controls & keyboard navigation
+  const dialog = document.getElementById('lightbox-dialog');
+  document.getElementById('lightbox-close')?.addEventListener('click', () => dialog?.close());
+  document.getElementById('lightbox-prev')?.addEventListener('click', () => {
+    showLightboxAt(activeLightboxIndex - 1);
+  });
+  document.getElementById('lightbox-next')?.addEventListener('click', () => {
+    showLightboxAt(activeLightboxIndex + 1);
+  });
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  dialog?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      showLightboxAt(activeLightboxIndex - 1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      showLightboxAt(activeLightboxIndex + 1);
+    }
+  });
 
   applyTranslations();
+  selectShowcaseTab(activeTabId);
+  void refreshLatestRelease();
 }
 
 initSite();

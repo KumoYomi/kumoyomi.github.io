@@ -1,573 +1,864 @@
 <!doctype html>
-<html lang="en" data-surface="midnight" data-accent="aurora">
+<html lang="fr" data-theme="dark" data-accent="crimson">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
     <meta
       name="description"
-      content="KumoYomi — 100% local open-source Manga & Webtoon browser extension for Firefox and Chrome. Bookmark this portal to launch your reader cleanly."
+      content="Extension open source pour Firefox et Chrome. Sources JSON externes, lecture hors ligne et synchro Google Drive"
     />
-    <title>KumoYomi — Manga &amp; Webtoon Portal</title>
+    <title>KumoYomi — Vos mangas en local, dans le navigateur</title>
     <link rel="icon" type="image/png" href="./assets/32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to content</a>
+    <a class="skip-link" href="#main-content" data-i18n="skipToContent">Aller au contenu</a>
 
-    <!-- Atmospheric Manga Ink & Speedline Canvas -->
-    <div class="ambient-stage" aria-hidden="true">
-      <div class="ambient-glow glow-a"></div>
-      <div class="ambient-glow glow-b"></div>
-      <div class="screentone-grid"></div>
-      <div class="speedlines-burst" id="speedlines-bg"></div>
-      <div class="katakana-ribbon">
-        <span>クモヨミ · 雲読み · 自由な漫画リーダー · ウェブトゥーン · ローカル保存</span>
-      </div>
-    </div>
-
-    <!-- Top Floating Editorial Header -->
-    <header class="site-header">
+    <header class="site-header" id="site-header">
       <div class="container header-inner">
-        <a href="#top" class="brand-mark">
-          <img src="./assets/128.png" alt="KumoYomi" width="38" height="38" />
-          <span class="brand-text">
-            <strong>KumoYomi</strong>
-            <small>雲読み · PORTAL</small>
-          </span>
+        <a href="#top" class="brand-link" aria-label="KumoYomi">
+          <svg viewBox="0 0 64 48" fill="none" aria-hidden="true" class="brand-mark">
+            <path
+              d="M17.5 40h30.2c6.8 0 12.3-5.2 12.3-11.6 0-5.8-4.4-10.6-10.2-11.5C48.1 9.5 41.3 4 33 4c-7.6 0-14 4.8-16.2 11.4-.4 0-.8-.1-1.3-.1C9.1 15.3 4 20.8 4 27.6 4 34.5 10 40 17.5 40Z"
+              fill="currentColor"
+            />
+            <rect x="26" y="20" width="12" height="16" rx="2.6" fill="var(--accent)" />
+          </svg>
+          <span class="brand-wordmark">KumoYomi</span>
         </a>
 
-        <nav class="header-nav" aria-label="Site navigation">
-          <a href="#formats" data-i18n="navFormats">Formats</a>
-          <a href="#comic" data-i18n="navStory">4-Koma</a>
-          <a href="#studio" data-i18n="navThemes">Themes</a>
-          <a href="#gallery" data-i18n="navScreens">Showcase</a>
+        <nav class="header-nav" aria-label="Navigation principale">
+          <a href="#showcase" data-i18n="navOverview">Aperçu</a>
+          <a href="#themes" data-i18n="navThemes">Thèmes</a>
+          <a href="#install" data-i18n="navInstall">Installer</a>
         </nav>
 
-        <div class="header-actions">
+        <div class="header-controls">
+          <div class="lang-select-wrap">
+            <select id="lang-select" class="lang-select" data-i18n-aria="langAria" aria-label="Langue">
+              <option value="fr">FR</option>
+              <option value="en">EN</option>
+              <option value="es">ES</option>
+              <option value="zh">中文</option>
+            </select>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon select-chevron" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </div>
+
           <button
             type="button"
-            id="motion-toggle"
-            class="chip-btn"
-            data-i18n-title="pauseMotion"
-            aria-label="Pause background motion"
+            id="theme-toggle"
+            class="icon-btn"
+            data-i18n-aria="toggleTheme"
+            aria-label="Changer le thème"
           >
-            <span id="motion-toggle-icon" aria-hidden="true">⏸</span>
-            <span class="chip-label" id="motion-toggle-text" data-i18n="pauseMotionShort">Motion</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon theme-icon-sun" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon theme-icon-moon" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
           </button>
 
-          <div class="lang-switcher" role="group" aria-label="Language">
-            <button type="button" data-lang="en">EN</button>
-            <button type="button" data-lang="fr">FR</button>
-            <button type="button" data-lang="es">ES</button>
-            <button type="button" data-lang="zh">中文</button>
-          </div>
+          <a href="#install" id="header-cta" class="btn btn-primary btn-sm" data-i18n="headerInstall">
+            Installer
+          </a>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="icon-btn mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            data-i18n-aria="menuToggle"
+            aria-label="Menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon menu-icon-open" aria-hidden="true">
+              <line x1="4" x2="20" y1="8" y2="8" />
+              <line x1="4" x2="20" y1="16" y2="16" />
+            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon menu-icon-close" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
         </div>
       </div>
+
+      <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Navigation mobile" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#showcase" data-i18n="navOverview">Aperçu</a>
+          <a href="#themes" data-i18n="navThemes">Thèmes</a>
+          <a href="#install" data-i18n="navInstall">Installer</a>
+        </div>
+      </nav>
     </header>
 
     <main id="main-content">
-      <!-- HERO: Manga Spread & Live Extension Launcher -->
-      <section id="top" class="hero-section">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <div class="hero-eyebrow">
-              <span class="issue-badge">VOL. 04.2</span>
-              <span class="pill-tag" data-i18n="heroBadge">100% Local · Firefox &amp; Chrome</span>
-            </div>
-
-            <h1 class="hero-title" data-i18n="heroTitle">
-              Your Manga &amp; Webtoon Universe, Inside Your Browser.
-            </h1>
-
-            <p class="hero-subtitle" data-i18n="heroSubtitle">
-              Bookmark <strong>kumoyomi.github.io</strong> as your clean home portal. No backend servers, no tracking — plug in external JSON sources, clear Cloudflare seamlessly, and read anywhere offline.
-            </p>
-
-            <!-- Smart Repo Share Invite Card (only shown when ?add-repo= is in URL) -->
-            <div id="repo-invite-card" class="repo-invite-card" hidden>
-              <div class="repo-invite-badge" data-i18n="repoInviteTitle">Repository Link Ready</div>
-              <code id="repo-invite-url"></code>
-              <p class="repo-invite-desc" data-i18n="repoInviteDesc">
-                Open KumoYomi with this repository prefilled in Sources &amp; Repos.
-              </p>
-            </div>
-
-            <!-- Live Extension Connection Portal Box -->
-            <div class="portal-dock" id="portal-dock" data-state="checking">
-              <div class="portal-status-row">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span id="portal-status-text" data-i18n="statusChecking">
-                  Detecting KumoYomi browser extension...
-                </span>
-              </div>
-
-              <!-- Installed Actions -->
-              <div id="portal-installed" class="portal-actions" hidden>
-                <div class="cta-row">
-                  <button type="button" id="launch-ext-btn" class="btn-ink-primary">
-                    <span class="btn-sfx" aria-hidden="true">開く</span>
-                    <span data-i18n="launchBtn">Open KumoYomi Reader</span>
-                    <span aria-hidden="true">→</span>
-                  </button>
-                  <a
-                    href="https://github.com/KumoYomi/kumoyomi/releases/latest"
-                    target="_blank"
-                    rel="noreferrer"
-                    class="btn-ink-secondary"
-                    data-i18n="releaseNotesBtn"
-                  >
-                    v0.4.2 Releases
-                  </a>
-                </div>
-
-                <label class="autolaunch-toggle">
-                  <input type="checkbox" id="autolaunch-checkbox" />
-                  <span data-i18n="autoLaunchLabel">
-                    Auto-open KumoYomi whenever I visit this bookmark
-                  </span>
-                </label>
-
-                <p id="autolaunch-countdown" class="countdown-banner" hidden>
-                  <span id="countdown-text"></span>
-                  <button type="button" id="cancel-autolaunch" class="link-btn" data-i18n="cancelAutoLaunch">
-                    Stay on website
-                  </button>
-                </p>
-              </div>
-
-              <!-- Not Installed Actions -->
-              <div id="portal-missing" class="portal-actions" hidden>
-                <div class="cta-row">
-                  <a
-                    href="https://github.com/KumoYomi/kumoyomi/releases/latest/download/kumoyomi-0.4.2-firefox.zip"
-                    class="btn-ink-primary"
-                    data-i18n="installFirefoxBtn"
-                  >
-                    <span class="btn-sfx" aria-hidden="true">DL</span>
-                    Install for Firefox
-                  </a>
-                  <a
-                    href="https://github.com/KumoYomi/kumoyomi/releases/latest/download/kumoyomi-0.4.2-chrome.zip"
-                    class="btn-ink-secondary"
-                    data-i18n="installChromeBtn"
-                  >
-                    Install for Chrome
-                  </a>
-                  <a
-                    href="https://github.com/KumoYomi/kumoyomi#readme"
-                    target="_blank"
-                    rel="noreferrer"
-                    class="btn-ink-ghost"
-                    data-i18n="sourceGuideBtn"
-                  >
-                    Source Guide ↗
-                  </a>
-                </div>
-                <p class="portal-hint" data-i18n="installHint">
-                  Already installed? Refresh once after enabling the extension — this page will automatically become your 1-click launcher.
-                </p>
-              </div>
-            </div>
+      <!-- HERO: Painted Cloud Sky + Rising Real v0.6.0 Window -->
+      <section id="top" class="hero">
+        <div class="hero-sky-stage" aria-hidden="true">
+          <div class="hero-sky-frame">
+            <img
+              src="./assets/hero-sky-dark.webp"
+              alt=""
+              width="1344"
+              height="756"
+              fetchpriority="high"
+              decoding="async"
+              class="hero-sky-img hero-sky-img--dark"
+            />
+            <img
+              src="./assets/hero-sky-light.webp"
+              alt=""
+              width="1344"
+              height="756"
+              decoding="async"
+              class="hero-sky-img hero-sky-img--light"
+            />
+            <div class="hero-sky-fade"></div>
           </div>
+        </div>
 
-          <!-- Artistic Tilted 3-Panel Manga Artwork Spread -->
-          <div class="hero-spread" aria-label="Illustrated Manga & Webtoon Showcase">
-            <div class="comic-panel panel-top">
-              <div class="comic-caption">SCENE 01 · MULTI-SOURCE</div>
-              <!-- Illustrated Manga Action & Reader Scene SVG -->
-              <svg viewBox="0 0 420 220" class="comic-svg" role="img" aria-label="Manga panel artwork">
-                <defs>
-                  <linearGradient id="skyInk" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#1e1b4b" />
-                    <stop offset="55%" stop-color="#312e81" />
-                    <stop offset="100%" stop-color="#be185d" />
-                  </linearGradient>
-                  <pattern id="halftone1" width="8" height="8" patternUnits="userSpaceOnUse">
-                    <circle cx="2" cy="2" r="1.2" fill="rgba(255,255,255,0.16)" />
-                  </pattern>
-                </defs>
-                <rect width="420" height="220" fill="url(#skyInk)" />
-                <rect width="420" height="220" fill="url(#halftone1)" />
-                <!-- Speedlines -->
-                <g stroke="rgba(255,255,255,0.18)" stroke-width="2">
-                  <line x1="0" y1="20" x2="220" y2="115" />
-                  <line x1="0" y1="75" x2="210" y2="118" />
-                  <line x1="420" y1="15" x2="230" y2="110" />
-                  <line x1="420" y1="185" x2="220" y2="122" />
-                </g>
-                <!-- Glowing moon / cloud silhouette (Kumo = Cloud) -->
-                <circle cx="315" cy="78" r="48" fill="#fef3c7" opacity="0.92" />
-                <path
-                  d="M250 112 Q265 92 288 98 Q304 80 328 92 Q352 88 362 108 Q376 114 366 130 L254 130 Z"
-                  fill="#0f172a"
-                />
-                <!-- Stylized Torii / rooftops + Floating Manga Pages -->
-                <path d="M0 175 L95 148 L185 182 L290 155 L420 178 L420 220 L0 220 Z" fill="#090d16" />
-                <g transform="translate(55 46) rotate(-8)">
-                  <rect width="84" height="114" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="4" />
-                  <rect x="8" y="10" width="68" height="44" fill="#6366f1" />
-                  <rect x="8" y="60" width="32" height="44" fill="#ec4899" />
-                  <rect x="44" y="60" width="32" height="44" fill="#0ea5e9" />
-                </g>
-                <text x="155" y="108" fill="#fff" font-weight="900" font-size="24" letter-spacing="2">
-                  ドンッ!!
-                </text>
+        <div class="container hero-content">
+          <!-- Optional ?add-repo= slim hairline banner -->
+          <div id="repo-invite-banner" class="repo-invite-banner" hidden>
+            <div class="repo-invite-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
               </svg>
-              <div class="speech-bubble bubble-right" data-i18n="spreadBubble1">
-                Zero ads. Pure local speed!
-              </div>
+              <span class="repo-invite-label" data-i18n="repoInviteLabel">Dépôt prêt à ajouter</span>
+              <code id="repo-invite-url" class="repo-invite-url"></code>
             </div>
-
-            <div class="comic-panel panel-bottom-left">
-              <div class="comic-caption">WEBTOON · 縦読み</div>
-              <img
-                src="./assets/screenshots/04-reader.png"
-                alt="KumoYomi Reader Mode Preview"
-                loading="eager"
-              />
-            </div>
-
-            <div class="comic-panel panel-bottom-right">
-              <div class="comic-caption">CATALOGUE · DETAIL</div>
-              <img
-                src="./assets/screenshots/02-explore.png"
-                alt="KumoYomi Explore & Sources Preview"
-                loading="eager"
-              />
-              <div class="sfx-stamp">保存OK!</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- INTERACTIVE SECTION 1: Manga Page Flip vs Webtoon Vertical Scroll -->
-      <section id="formats" class="section-block scroll-reveal">
-        <div class="container">
-          <div class="section-head">
-            <span class="section-tag">01 · READER MODES</span>
-            <h2 class="section-title" data-i18n="formatsTitle">
-              Interactive Webtoon Scroll &amp; Manga Page Simulator
-            </h2>
-            <p class="section-lead" data-i18n="formatsLead">
-              Play with both reading styles right here: drag or scroll inside the vertical Webtoon phone, or click left &amp; right sides of the Manga canvas to turn inked spreads.
-            </p>
-          </div>
-
-          <div class="dual-simulator">
-            <!-- Webtoon Interactive Vertical Bezel -->
-            <div class="sim-card webtoon-sim-card">
-              <div class="sim-bar">
-                <span class="sim-pill webtoon-pill" data-i18n="simWebtoonBadge">Webtoon Strip · Vertical</span>
-                <span class="sim-hint" data-i18n="simWebtoonHint">Scroll inside ↓</span>
-              </div>
-              <div class="webtoon-viewport" tabindex="0" aria-label="Scrollable webtoon preview">
-                <div class="webtoon-strip">
-                  <div class="wt-frame wt-frame-1">
-                    <span class="wt-chapter-label">EP. 42 — CLOUD SANCTUARY</span>
-                    <h3>「 雲の上の図書館へ 」</h3>
-                    <p data-i18n="wtScene1">Seamless vertical strips with custom width, gap spacing &amp; smart preload.</p>
-                  </div>
-                  <div class="wt-frame wt-frame-2">
-                    <svg viewBox="0 0 320 260" class="wt-art" aria-hidden="true">
-                      <defs>
-                        <linearGradient id="wtGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#0ea5e9" />
-                          <stop offset="100%" stop-color="#312e81" />
-                        </linearGradient>
-                      </defs>
-                      <rect width="320" height="260" rx="14" fill="url(#wtGrad)" />
-                      <circle cx="240" cy="68" r="34" fill="#fde68a" />
-                      <path d="M0 190 Q90 140 175 185 T320 170 L320 260 L0 260 Z" fill="#090d16" />
-                      <path d="M80 205 L105 95 L130 205 Z" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2" />
-                      <text x="26" y="54" fill="#ffffff" font-weight="800" font-size="18">スゥー...</text>
-                    </svg>
-                  </div>
-                  <div class="wt-frame wt-frame-3">
-                    <img src="./assets/screenshots/04-reader.png" alt="KumoYomi Reader Snapshot" />
-                  </div>
-                  <div class="wt-frame wt-frame-4">
-                    <span class="wt-sfx">TO BE CONTINUED → EP. 43</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Interactive Click-to-Turn Manga Spread Simulator -->
-            <div class="sim-card manga-sim-card">
-              <div class="sim-bar">
-                <span class="sim-pill manga-pill" data-i18n="simMangaBadge">Manga Double / Single Page · RTL &amp; LTR</span>
-                <span class="sim-page-readout" id="sim-page-readout">Page 1 / 3</span>
-              </div>
-
-              <div class="manga-stage" id="manga-stage">
-                <div class="manga-tap-hint left-hint" aria-hidden="true">‹</div>
-                <div class="manga-tap-hint right-hint" aria-hidden="true">›</div>
-
-                <div class="manga-book" id="manga-book">
-                  <!-- Page rendered dynamically by app.js -->
-                </div>
-              </div>
-
-              <div class="sim-controls">
-                <button type="button" id="sim-prev" class="btn-ink-secondary btn-sm" data-i18n="simPrevPage">
-                  ← Left / Prev
-                </button>
-                <span class="sim-center-tip" data-i18n="simTapTip">Click left or right edge of the page</span>
-                <button type="button" id="sim-next" class="btn-ink-primary btn-sm" data-i18n="simNextPage">
-                  Right / Next →
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 2: Original 4-Koma Comic Strip -->
-      <section id="comic" class="section-block scroll-reveal">
-        <div class="container">
-          <div class="section-head">
-            <span class="section-tag">02 · 4-KOMA STORY</span>
-            <h2 class="section-title" data-i18n="comicTitle">How KumoYomi Works in 4 Panels</h2>
-            <p class="section-lead" data-i18n="comicLead">
-              Zero central servers. Everything runs straight inside your own Firefox or Chrome browser.
-            </p>
-          </div>
-
-          <div class="yonkoma-grid">
-            <article class="koma-card">
-              <span class="koma-num">01</span>
-              <div class="koma-art koma-art-1">
-                <span class="koma-sfx">ゴゴゴ...</span>
-                <div class="koma-mini-icon">🌐 × 20</div>
-              </div>
-              <h3 data-i18n="koma1Title">Too Many Tabs &amp; Popups</h3>
-              <p data-i18n="koma1Desc">
-                Scattered scan sites, lost reading progress, aggressive ads and forgotten chapters.
-              </p>
-            </article>
-
-            <article class="koma-card">
-              <span class="koma-num">02</span>
-              <div class="koma-art koma-art-2">
-                <span class="koma-sfx">ポン!</span>
-                <div class="koma-mini-icon">{ JSON }</div>
-              </div>
-              <h3 data-i18n="koma2Title">Plug Any JSON Repository</h3>
-              <p data-i18n="koma2Desc">
-                Add community GitHub repos or your own source templates — even convert Mihon repos.
-              </p>
-            </article>
-
-            <article class="koma-card">
-              <span class="koma-num">03</span>
-              <div class="koma-art koma-art-3">
-                <span class="koma-sfx">クリア!!</span>
-                <div class="koma-mini-icon">🛡️ CF</div>
-              </div>
-              <h3 data-i18n="koma3Title">Native Cloudflare Unlock</h3>
-              <p data-i18n="koma3Desc">
-                Compact popup verification auto-closes once passed and keeps cookies cleanly isolated.
-              </p>
-            </article>
-
-            <article class="koma-card">
-              <span class="koma-num">04</span>
-              <div class="koma-art koma-art-4">
-                <span class="koma-sfx">最高!</span>
-                <div class="koma-mini-icon">📖 Offline</div>
-              </div>
-              <h3 data-i18n="koma4Title">Read Offline &amp; Customize</h3>
-              <p data-i18n="koma4Desc">
-                Download chapters to IndexedDB, switch 4 themes × 6 color accents, export JSON anytime.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 3: Live Theme Studio Playground -->
-      <section id="studio" class="section-block scroll-reveal">
-        <div class="container">
-          <div class="studio-panel">
-            <div class="studio-controls">
-              <span class="section-tag">03 · COLOR STUDIO</span>
-              <h2 class="section-title" data-i18n="studioTitle">Paint Your Own Reading Atmosphere</h2>
-              <p class="section-lead" data-i18n="studioLead">
-                Click any surface theme or gradient accent below to transform this website and preview KumoYomi’s built-in customization studio.
-              </p>
-
-              <div class="swatch-group">
-                <p class="swatch-label" data-i18n="studioSurfaceLabel">Surfaces</p>
-                <div class="swatch-row" id="surface-swatches">
-                  <button type="button" data-surface-pick="midnight" class="surface-chip is-active">
-                    <span class="chip-dot" style="background:#0b1020"></span>
-                    <span data-i18n="surfaceMidnight">Midnight</span>
-                  </button>
-                  <button type="button" data-surface-pick="obsidian" class="surface-chip">
-                    <span class="chip-dot" style="background:#050609"></span>
-                    <span data-i18n="surfaceObsidian">AMOLED</span>
-                  </button>
-                  <button type="button" data-surface-pick="twilight" class="surface-chip">
-                    <span class="chip-dot" style="background:#151026"></span>
-                    <span data-i18n="surfaceTwilight">Twilight</span>
-                  </button>
-                  <button type="button" data-surface-pick="paper" class="surface-chip">
-                    <span class="chip-dot" style="background:#f5f2eb; border-color:#cbd5e1"></span>
-                    <span data-i18n="surfacePaper">Warm Paper</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="swatch-group">
-                <p class="swatch-label" data-i18n="studioAccentLabel">Color Accents</p>
-                <div class="swatch-row" id="accent-swatches">
-                  <button type="button" data-accent-pick="aurora" class="accent-chip is-active">
-                    <span class="chip-dot" style="background:linear-gradient(135deg,#6366f1,#ec4899)"></span>
-                    <span>Aurora</span>
-                  </button>
-                  <button type="button" data-accent-pick="ocean" class="accent-chip">
-                    <span class="chip-dot" style="background:linear-gradient(135deg,#0ea5e9,#06b6d4)"></span>
-                    <span>Ocean</span>
-                  </button>
-                  <button type="button" data-accent-pick="emerald" class="accent-chip">
-                    <span class="chip-dot" style="background:linear-gradient(135deg,#10b981,#14b8a6)"></span>
-                    <span>Emerald</span>
-                  </button>
-                  <button type="button" data-accent-pick="violet" class="accent-chip">
-                    <span class="chip-dot" style="background:linear-gradient(135deg,#8b5cf6,#d946ef)"></span>
-                    <span>Violet</span>
-                  </button>
-                  <button type="button" data-accent-pick="sakura" class="accent-chip">
-                    <span class="chip-dot" style="background:linear-gradient(135deg,#f43f5e,#a855f7)"></span>
-                    <span>Sakura</span>
-                  </button>
-                  <button type="button" data-accent-pick="amber" class="accent-chip">
-                    <span class="chip-dot" style="background:linear-gradient(135deg,#f59e0b,#f97316)"></span>
-                    <span>Amber</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="studio-preview">
-              <div class="mini-app-frame">
-                <div class="mini-app-sidebar">
-                  <div class="mini-brand">KumoYomi</div>
-                  <div class="mini-nav-pill is-active">Library · 12</div>
-                  <div class="mini-nav-pill">Updates · 5</div>
-                  <div class="mini-nav-pill">Explore</div>
-                  <div class="mini-nav-pill">Sources</div>
-                </div>
-                <div class="mini-app-main">
-                  <div class="mini-toolbar">
-                    <span>My Library</span>
-                    <span class="mini-cta">Check Updates</span>
-                  </div>
-                  <div class="mini-cards">
-                    <div class="mini-manga-card">
-                      <div class="mini-cover c1"><span class="mini-badge">5</span></div>
-                      <span class="mini-title">Azure Blade</span>
-                    </div>
-                    <div class="mini-manga-card">
-                      <div class="mini-cover c2"><span class="mini-badge">NEW</span></div>
-                      <span class="mini-title">Starlight Tower</span>
-                    </div>
-                    <div class="mini-manga-card">
-                      <div class="mini-cover c3"><span class="mini-badge">2</span></div>
-                      <span class="mini-title">Neon Dojo</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 4: Asymmetric Manga Magazine Bento Gallery -->
-      <section id="gallery" class="section-block scroll-reveal">
-        <div class="container">
-          <div class="section-head">
-            <span class="section-tag">04 · SCREENSHOT GALLERY</span>
-            <h2 class="section-title" data-i18n="galleryTitle">Inside the Extension</h2>
-            <p class="section-lead" data-i18n="galleryLead">
-              Click any panel to inspect the full interface up close.
-            </p>
-          </div>
-
-          <div class="bento-gallery">
-            <button type="button" class="bento-item span-2" data-lightbox="./assets/screenshots/02-explore.png">
-              <img src="./assets/screenshots/02-explore.png" alt="Multi-Source Explore & Search" loading="lazy" />
-              <span class="bento-label" data-i18n="galExplore">Unified Multi-Source Search</span>
-            </button>
-
-            <button type="button" class="bento-item" data-lightbox="./assets/screenshots/03-manga-detail.png">
-              <img src="./assets/screenshots/03-manga-detail.png" alt="Manga Details & Offline Downloads" loading="lazy" />
-              <span class="bento-label" data-i18n="galDetails">Chapters &amp; Offline Downloads</span>
-            </button>
-
-            <button type="button" class="bento-item" data-lightbox="./assets/screenshots/01-sources.png">
-              <img src="./assets/screenshots/01-sources.png" alt="Sources & Live Inspector" loading="lazy" />
-              <span class="bento-label" data-i18n="galSources">Repositories &amp; Live Inspector</span>
-            </button>
-
-            <button type="button" class="bento-item span-2" data-lightbox="./assets/screenshots/06-settings.png">
-              <img src="./assets/screenshots/06-settings.png" alt="4-Language Settings & Backup" loading="lazy" />
-              <span class="bento-label" data-i18n="galSettings">Backup, Intervals &amp; Preferences</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 5: Shareable Repo Invite Link Builder -->
-      <section class="section-block scroll-reveal">
-        <div class="container">
-          <div class="builder-box">
-            <div class="builder-copy">
-              <span class="section-tag">05 · SMART LINKS</span>
-              <h2 data-i18n="builderTitle">Share a 1-Click Repository Link</h2>
-              <p data-i18n="builderDesc">
-                Paste any raw GitHub repository JSON URL below to create a bookmarkable link that opens KumoYomi directly with the repository prefilled.
-              </p>
-            </div>
-            <div class="builder-form">
-              <input
-                type="url"
-                id="repo-link-input"
-                placeholder="https://raw.githubusercontent.com/.../index.json"
-                aria-label="Repository JSON URL"
-              />
-              <button type="button" id="copy-smart-link" class="btn-ink-primary">
-                <span data-i18n="builderCopyBtn">Copy Smart Link</span>
+            <div class="repo-invite-actions">
+              <button type="button" id="repo-invite-launch" class="btn btn-primary btn-xs" hidden data-i18n="repoInviteOpen">
+                Ouvrir dans KumoYomi
+              </button>
+              <a href="#install" id="repo-invite-install" class="btn btn-primary btn-xs" data-i18n="heroInstallCta">
+                Installer KumoYomi
+              </a>
+              <button type="button" id="repo-invite-copy" class="btn btn-secondary btn-xs" data-i18n="copyBtn">
+                Copier
               </button>
             </div>
-            <p class="builder-output">
-              <code id="smart-link-preview">https://kumoyomi.github.io/?add-repo=...</code>
+          </div>
+
+          <div class="hero-copy">
+            <h1 class="hero-title" data-i18n="heroTitle">
+              Vos mangas en local, dans le navigateur
+            </h1>
+            <p class="hero-subhead" data-i18n="heroSubhead">
+              Extension open source pour Firefox et Chrome. Sources JSON externes, lecture hors ligne et synchro Google Drive
             </p>
+
+            <!-- Default CTAs (not installed) -->
+            <div id="hero-actions-missing" class="hero-actions">
+              <a href="#install" class="btn btn-primary btn-lg" data-i18n="heroInstallCta">
+                Installer KumoYomi
+              </a>
+              <a
+                href="https://github.com/KumoYomi/kumoyomi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-lg"
+                data-i18n="heroGithubCta"
+              >
+                Voir sur GitHub
+              </a>
+            </div>
+
+            <!-- Live Extension CTAs (detected via KUMOYOMI_PONG) -->
+            <div id="hero-actions-installed" class="hero-actions" hidden>
+              <button type="button" id="launch-ext-btn" class="btn btn-primary btn-lg" data-i18n="heroOpenCta">
+                Ouvrir KumoYomi
+              </button>
+              <button type="button" id="launch-sources-btn" class="btn btn-secondary btn-lg" data-i18n="heroAddSourcesCta">
+                Ajouter les sources
+              </button>
+            </div>
+
+            <!-- Quiet 1-line status row (only visible when installed) -->
+            <div id="hero-status-row" class="hero-status-row" hidden>
+              <span class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="hero-version-text" class="mono-inline">v0.6.0</span>
+              </span>
+
+              <label class="autolaunch-label">
+                <input type="checkbox" id="autolaunch-checkbox" />
+                <span data-i18n="autoLaunchLabel">Ouvrir automatiquement au chargement</span>
+              </label>
+
+              <span id="autolaunch-countdown" class="countdown-inline" hidden>
+                <span id="countdown-text" class="mono-inline"></span>
+                <button type="button" id="cancel-autolaunch" class="text-link-btn" data-i18n="cancelAutoLaunch">
+                  Annuler
+                </button>
+              </span>
+            </div>
+          </div>
+
+          <!-- Rising Real v0.6.0 Browser Window -->
+          <div class="hero-window-wrap">
+            <button
+              type="button"
+              id="hero-window-btn"
+              class="app-window hero-window"
+              data-i18n-aria="openFullscreen"
+              aria-label="Afficher la capture en plein écran"
+            >
+              <div class="window-chrome" aria-hidden="true">
+                <div class="window-dots">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <span class="window-address">kumoyomi://library</span>
+                <span class="window-spacer"></span>
+              </div>
+              <div class="window-viewport">
+                <img
+                  src="./assets/screenshots/01-library-midnight.webp"
+                  alt="Bibliothèque KumoYomi en mode Midnight"
+                  width="1440"
+                  height="900"
+                  fetchpriority="high"
+                  decoding="async"
+                  class="window-img window-img--dark"
+                  id="hero-screenshot-dark"
+                />
+                <img
+                  src="./assets/screenshots/07-library-paper.webp"
+                  alt="Bibliothèque KumoYomi en mode Paper"
+                  width="1440"
+                  height="900"
+                  decoding="async"
+                  class="window-img window-img--light"
+                  id="hero-screenshot-light"
+                />
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Interactive Single-Stage Product Showcase -->
+      <section id="showcase" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="showcaseTitle">Conçu pour lire sans bruit</h2>
+          </div>
+
+          <div class="showcase-tabs" id="showcase-tabs" role="tablist" aria-label="Vues de l'extension">
+            <button type="button" role="tab" id="tab-reader" aria-selected="true" aria-controls="showcase-panel" data-tab="reader" class="showcase-tab is-active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                <path d="M12 7v14" />
+                <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+              </svg>
+              <span data-i18n="tabReader">Lecteur</span>
+            </button>
+
+            <button type="button" role="tab" id="tab-library" aria-selected="false" aria-controls="showcase-panel" data-tab="library" class="showcase-tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                <path d="m16 6 4 14" />
+                <path d="M12 6v14" />
+                <path d="M8 8v12" />
+                <path d="M4 4v16" />
+              </svg>
+              <span data-i18n="tabLibrary">Bibliothèque</span>
+            </button>
+
+            <button type="button" role="tab" id="tab-explore" aria-selected="false" aria-controls="showcase-panel" data-tab="explore" class="showcase-tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+              </svg>
+              <span data-i18n="tabExplore">Explorer</span>
+            </button>
+
+            <button type="button" role="tab" id="tab-detail" aria-selected="false" aria-controls="showcase-panel" data-tab="detail" class="showcase-tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
+              <span data-i18n="tabDetail">Fiche &amp; cache</span>
+            </button>
+
+            <button type="button" role="tab" id="tab-sources" aria-selected="false" aria-controls="showcase-panel" data-tab="sources" class="showcase-tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+                <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+                <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+              </svg>
+              <span data-i18n="tabSources">Sources</span>
+            </button>
+
+            <button type="button" role="tab" id="tab-sync" aria-selected="false" aria-controls="showcase-panel" data-tab="sync" class="showcase-tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+              </svg>
+              <span data-i18n="tabSync">Sync Drive</span>
+            </button>
+          </div>
+
+          <div id="showcase-panel" role="tabpanel" aria-labelledby="tab-reader" class="showcase-panel">
+            <button
+              type="button"
+              id="showcase-stage-btn"
+              class="stage-frame"
+              data-i18n-aria="openFullscreen"
+              aria-label="Afficher la capture en plein écran"
+            >
+              <div class="stage-viewport">
+                <img
+                  src="./assets/screenshots/02-reader-webtoon.webp"
+                  alt="Lecteur KumoYomi"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  data-stage-img="reader"
+                  class="stage-img is-active"
+                />
+                <img
+                  src="./assets/screenshots/01-library-midnight.webp"
+                  alt="Bibliothèque KumoYomi"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  data-stage-img="library"
+                  class="stage-img"
+                />
+                <img
+                  src="./assets/screenshots/03-explore.webp"
+                  alt="Explorer les sources"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  data-stage-img="explore"
+                  class="stage-img"
+                />
+                <img
+                  src="./assets/screenshots/04-manga-detail.webp"
+                  alt="Fiche manga et téléchargement hors ligne"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  data-stage-img="detail"
+                  class="stage-img"
+                />
+                <img
+                  src="./assets/screenshots/05-sources-grid.webp"
+                  alt="Sources et dépôts JSON"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  data-stage-img="sources"
+                  class="stage-img"
+                />
+                <img
+                  src="./assets/screenshots/06-settings-sync.webp"
+                  alt="Paramètres et synchro Google Drive"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  data-stage-img="sync"
+                  class="stage-img"
+                />
+              </div>
+            </button>
+
+            <div class="stage-caption-bar">
+              <p id="showcase-caption-text" class="stage-caption" data-i18n="descReader">
+                Webtoon continu, manga droite à gauche, zoom molette et raccourcis clavier
+              </p>
+              <div id="showcase-keycaps" class="keycap-group" aria-label="Raccourcis clavier">
+                <kbd>←</kbd>
+                <kbd>→</kbd>
+                <kbd>F</kbd>
+                <kbd>?</kbd>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Live Atmosphere — Midnight / Warm Paper Comparison -->
+      <section id="themes" class="section">
+        <div class="container">
+          <div class="themes-grid">
+            <div class="themes-controls">
+              <h2 class="section-title" data-i18n="themesTitle">Nuit profonde ou papier chaud</h2>
+              <p class="section-lead" data-i18n="themesLead">
+                Basculez entre les deux ambiances et choisissez votre couleur d'accent
+              </p>
+
+              <div class="control-group">
+                <span class="control-label" data-i18n="surfaceLabel">Ambiance</span>
+                <div class="surface-toggle-grid" role="group" aria-label="Thème de surface">
+                  <button type="button" data-theme-pick="dark" class="surface-btn is-active" aria-pressed="true">
+                    <span class="surface-dot surface-dot--dark" aria-hidden="true"></span>
+                    <span data-i18n="surfaceMidnight">Midnight</span>
+                  </button>
+                  <button type="button" data-theme-pick="paper" class="surface-btn" aria-pressed="false">
+                    <span class="surface-dot surface-dot--paper" aria-hidden="true"></span>
+                    <span data-i18n="surfacePaper">Paper</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label" data-i18n="accentLabel">Couleur d'accent</span>
+                <div class="accent-swatches" role="group" aria-label="Couleur d'accent">
+                  <button type="button" data-accent-pick="crimson" class="accent-swatch is-active" aria-label="Crimson" aria-pressed="true" style="--swatch:#e11d48"></button>
+                  <button type="button" data-accent-pick="indigo" class="accent-swatch" aria-label="Indigo" aria-pressed="false" style="--swatch:#6366f1"></button>
+                  <button type="button" data-accent-pick="sky" class="accent-swatch" aria-label="Sky" aria-pressed="false" style="--swatch:#0ea5e9"></button>
+                  <button type="button" data-accent-pick="emerald" class="accent-swatch" aria-label="Emerald" aria-pressed="false" style="--swatch:#10b981"></button>
+                  <button type="button" data-accent-pick="amber" class="accent-swatch" aria-label="Amber" aria-pressed="false" style="--swatch:#f59e0b"></button>
+                  <button type="button" data-accent-pick="violet" class="accent-swatch" aria-label="Violet" aria-pressed="false" style="--swatch:#8b5cf6"></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="compare-frame">
+              <div class="compare-stage" id="compare-stage" style="--split: 50%">
+                <img
+                  src="./assets/screenshots/07-library-paper.webp"
+                  alt="Interface KumoYomi en thème Paper"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                  class="compare-img compare-img--base"
+                />
+                <img
+                  src="./assets/screenshots/01-library-midnight.webp"
+                  alt="Interface KumoYomi en thème Midnight"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                  class="compare-img compare-img--overlay"
+                />
+
+                <div class="compare-divider" aria-hidden="true"></div>
+                <button
+                  type="button"
+                  id="compare-handle"
+                  class="compare-handle"
+                  role="slider"
+                  aria-label="Comparer Midnight et Paper"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="50"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                    <path d="m9 7-5 5 5 5" />
+                    <path d="m15 7 5 5-5 5" />
+                  </svg>
+                </button>
+              </div>
+              <div class="compare-labels" aria-hidden="true">
+                <span class="compare-pill compare-pill--left" id="compare-pill-left">
+                  <span class="surface-dot surface-dot--dark"></span>
+                  <span data-i18n="surfaceMidnight">Midnight</span>
+                </span>
+                <span class="compare-pill compare-pill--right" id="compare-pill-right">
+                  <span data-i18n="surfacePaper">Paper</span>
+                  <span class="surface-dot surface-dot--paper"></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Four Quiet Pillars -->
+      <section class="section section--tight" aria-label="Principes">
+        <div class="container">
+          <div class="pillars-grid">
+            <div class="pillar-item">
+              <div class="pillar-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <h3 class="pillar-title" data-i18n="pillar1Title">100 % local</h3>
+              <p class="pillar-desc" data-i18n="pillar1Desc">
+                Bibliothèque, historique et cache restent dans votre navigateur, sans compte ni suivi
+              </p>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                  <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+                  <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" />
+                </svg>
+              </div>
+              <h3 class="pillar-title" data-i18n="pillar2Title">Sources externes</h3>
+              <p class="pillar-desc" data-i18n="pillar2Desc">
+                Aucun site intégré par défaut. Ajoutez un dépôt JSON communautaire ou écrivez le vôtre
+              </p>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                  <line x1="22" x2="2" y1="12" y2="12" />
+                  <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+                  <line x1="6" x2="6.01" y1="16" y2="16" />
+                  <line x1="10" x2="10.01" y1="16" y2="16" />
+                </svg>
+              </div>
+              <h3 class="pillar-title" data-i18n="pillar3Title">Lecture hors ligne</h3>
+              <p class="pillar-desc" data-i18n="pillar3Desc">
+                Cache persistant réglable jusqu'à 5 Go, préchargement des pages et nettoyage auto
+              </p>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+                </svg>
+              </div>
+              <h3 class="pillar-title" data-i18n="pillar4Title">Synchro Google Drive</h3>
+              <p class="pillar-desc" data-i18n="pillar4Desc">
+                Sauvegarde directe entre vos appareils via appDataFolder, zéro serveur intermédiaire
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Install & Official Sources -->
+      <section id="install" class="section">
+        <div class="container">
+          <div class="section-head section-head--row">
+            <h2 class="section-title" data-i18n="installTitle">Installer KumoYomi</h2>
+            <span id="release-meta" class="mono-meta">v0.6.0 · MIT</span>
+          </div>
+
+          <div class="install-grid">
+            <!-- Firefox Card -->
+            <article class="install-card">
+              <div class="install-card-head">
+                <div class="install-card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                  </svg>
+                  <h3>Firefox</h3>
+                </div>
+                <span class="install-status" data-i18n="firefoxStatus">En cours de validation sur AMO</span>
+              </div>
+
+              <div class="install-actions">
+                <a
+                  href="https://addons.mozilla.org/firefox/addon/kumoyomi/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-md"
+                  data-i18n="firefoxAmoBtn"
+                >
+                  Page Firefox Add-ons
+                </a>
+                <a
+                  id="download-firefox-zip"
+                  href="https://github.com/KumoYomi/kumoyomi/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-md"
+                  data-i18n="firefoxZipBtn"
+                >
+                  Télécharger le ZIP Firefox
+                </a>
+              </div>
+
+              <div class="install-steps-block">
+                <p class="steps-heading" data-i18n="firefoxStepsTitle">Test rapide depuis le ZIP</p>
+                <ol class="install-steps">
+                  <li>
+                    <span data-i18n="firefoxStep1">Ouvrez</span>
+                    <span class="inline-copy-chip">
+                      <code>about:debugging</code>
+                      <button
+                        type="button"
+                        class="micro-copy-btn"
+                        data-copy-text="about:debugging#/runtime/this-firefox"
+                        data-i18n-aria="copyPath"
+                        aria-label="Copier le chemin"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon--copy" aria-hidden="true">
+                          <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon--check" aria-hidden="true">
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                      </button>
+                    </span>
+                  </li>
+                  <li data-i18n="firefoxStep2">Cliquez sur Ce Firefox puis Charger un module temporaire</li>
+                  <li data-i18n="firefoxStep3">Sélectionnez le fichier ZIP téléchargé</li>
+                </ol>
+              </div>
+            </article>
+
+            <!-- Chrome, Brave & Edge Card -->
+            <article class="install-card">
+              <div class="install-card-head">
+                <div class="install-card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="12" r="4" />
+                    <line x1="21.17" x2="12" y1="8" y2="8" />
+                    <line x1="3.95" x2="8.54" y1="6.06" y2="14" />
+                    <line x1="10.88" x2="15.46" y1="21.94" y2="14" />
+                  </svg>
+                  <h3 data-i18n="chromeTitle">Chrome, Brave &amp; Edge</h3>
+                </div>
+                <span class="install-status" data-i18n="chromeStatus">Installation manuelle gratuite</span>
+              </div>
+
+              <div class="install-actions">
+                <a
+                  id="download-chrome-zip"
+                  href="https://github.com/KumoYomi/kumoyomi/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-md"
+                  data-i18n="chromeZipBtn"
+                >
+                  Télécharger le ZIP Chrome
+                </a>
+              </div>
+
+              <div class="install-steps-block">
+                <p class="steps-heading" data-i18n="chromeStepsTitle">Installation en 3 étapes</p>
+                <ol class="install-steps">
+                  <li data-i18n="chromeStep1">Décompressez l'archive dans un dossier fixe</li>
+                  <li>
+                    <span data-i18n="chromeStep2Before">Ouvrez</span>
+                    <span class="inline-copy-chip">
+                      <code>chrome://extensions</code>
+                      <button
+                        type="button"
+                        class="micro-copy-btn"
+                        data-copy-text="chrome://extensions"
+                        data-i18n-aria="copyPath"
+                        aria-label="Copier le chemin"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon--copy" aria-hidden="true">
+                          <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                        </svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon--check" aria-hidden="true">
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                      </button>
+                    </span>
+                    <span data-i18n="chromeStep2Mid">et activez</span>
+                    <strong class="ui-term" data-i18n="chromeStep2Term">Mode développeur</strong>
+                  </li>
+                  <li>
+                    <span data-i18n="chromeStep3Before">Cliquez sur</span>
+                    <strong class="ui-term" data-i18n="chromeStep3Term">Charger l'extension non empaquetée</strong>
+                  </li>
+                </ol>
+              </div>
+            </article>
+          </div>
+
+          <!-- Official Sources Strip -->
+          <div class="sources-strip">
+            <p class="sources-lead" data-i18n="sourcesLead">
+              KumoYomi démarre vide. Ajoutez le dépôt officiel des sources après l'installation
+            </p>
+
+            <div class="sources-url-row">
+              <code id="official-repo-url" class="mono-field">https://github.com/KumoYomi-Sources/extensions-source</code>
+              <div class="sources-row-actions">
+                <button type="button" id="copy-official-repo" class="btn btn-secondary btn-md" data-i18n="copyBtn">
+                  Copier
+                </button>
+                <button type="button" id="official-repo-launch" class="btn btn-primary btn-md" hidden data-i18n="addInKumoyomi">
+                  Ajouter dans KumoYomi
+                </button>
+                <a
+                  id="official-repo-github"
+                  href="https://github.com/KumoYomi-Sources/extensions-source"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-md"
+                  data-i18n="viewSourcesGithub"
+                >
+                  Voir les sources sur GitHub
+                </a>
+              </div>
+            </div>
+
+            <details class="link-builder-details">
+              <summary class="details-summary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon summary-chevron" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+                <span data-i18n="builderToggle">Générer un lien de partage ?add-repo=</span>
+              </summary>
+
+              <div class="builder-body">
+                <div class="builder-form">
+                  <input
+                    type="url"
+                    id="repo-link-input"
+                    class="text-input"
+                    placeholder="https://github.com/KumoYomi-Sources/extensions-source"
+                    data-i18n-aria="builderInputAria"
+                    aria-label="URL du dépôt JSON"
+                  />
+                  <button type="button" id="copy-smart-link" class="btn btn-secondary btn-md" data-i18n="builderCopyBtn">
+                    Copier le lien
+                  </button>
+                </div>
+                <p class="builder-preview-wrap">
+                  <code id="smart-link-preview" class="mono-preview">https://kumoyomi.github.io/?add-repo=...</code>
+                </p>
+              </div>
+            </details>
           </div>
         </div>
       </section>
     </main>
 
+    <!-- Quiet Footer -->
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-brand">
-          <img src="./assets/32.png" alt="" width="24" height="24" />
-          <span>KumoYomi — Open-Source Local Manga &amp; Webtoon Reader</span>
+          <svg viewBox="0 0 64 48" fill="none" aria-hidden="true" class="brand-mark brand-mark--sm">
+            <path
+              d="M17.5 40h30.2c6.8 0 12.3-5.2 12.3-11.6 0-5.8-4.4-10.6-10.2-11.5C48.1 9.5 41.3 4 33 4c-7.6 0-14 4.8-16.2 11.4-.4 0-.8-.1-1.3-.1C9.1 15.3 4 20.8 4 27.6 4 34.5 10 40 17.5 40Z"
+              fill="currentColor"
+            />
+            <rect x="26" y="20" width="12" height="16" rx="2.6" fill="var(--accent)" />
+          </svg>
+          <span class="footer-name">KumoYomi</span>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span class="footer-meta" data-i18n="footerMeta">Open source · MIT</span>
         </div>
-        <div class="footer-links">
-          <a href="https://github.com/KumoYomi/kumoyomi" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="https://github.com/KumoYomi/kumoyomi/blob/main/PRIVACY.md" target="_blank" rel="noreferrer" data-i18n="footerPrivacy">Privacy</a>
-          <a href="https://github.com/KumoYomi/kumoyomi/blob/main/docs/ADDING_SOURCES.md" target="_blank" rel="noreferrer" data-i18n="footerAddSource">Create a Source</a>
-        </div>
+
+        <nav class="footer-links" aria-label="Liens utiles">
+          <a
+            href="https://github.com/KumoYomi/kumoyomi/blob/main/PRIVACY.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="footerPrivacy"
+          >
+            Confidentialité
+          </a>
+          <a
+            href="https://github.com/KumoYomi/kumoyomi/blob/main/docs/ADDING_SOURCES.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="footerSourcesGuide"
+          >
+            Guide des sources
+          </a>
+          <a
+            href="https://github.com/KumoYomi/kumoyomi/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="footerReleases"
+          >
+            Releases
+          </a>
+          <a
+            href="https://github.com/KumoYomi/kumoyomi"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </nav>
       </div>
     </footer>
 
-    <!-- Native Top-Layer Lightbox Dialog -->
-    <dialog id="lightbox-dialog" class="lightbox-dialog" aria-label="Image preview">
-      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close">✕</button>
-      <img id="lightbox-img" src="" alt="" />
+    <!-- Accessible Native Lightbox Dialog -->
+    <dialog id="lightbox-dialog" class="lightbox-dialog" aria-label="Aperçu agrandi">
+      <div class="lightbox-shell">
+        <div class="lightbox-bar">
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+          <div class="lightbox-bar-right">
+            <span id="lightbox-counter" class="mono-meta">1 / 7</span>
+            <kbd class="lightbox-esc">Esc</kbd>
+            <button
+              type="button"
+              id="lightbox-close"
+              class="icon-btn"
+              data-i18n-aria="closeModal"
+              aria-label="Fermer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="lightbox-media-wrap">
+          <button
+            type="button"
+            id="lightbox-prev"
+            class="lightbox-nav lightbox-nav--prev"
+            data-i18n-aria="prevImage"
+            aria-label="Capture précédente"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          <img id="lightbox-img" src="" alt="" width="1440" height="900" class="lightbox-img" />
+
+          <button
+            type="button"
+            id="lightbox-next"
+            class="lightbox-nav lightbox-nav--next"
+            data-i18n-aria="nextImage"
+            aria-label="Capture suivante"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
     </dialog>
 
     <script type="module" src="./app.js"></script>
